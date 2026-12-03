@@ -1,3 +1,4 @@
 node_modules/
 package-lock.json
 .agent-loop-test
+seed.failure@example.org
