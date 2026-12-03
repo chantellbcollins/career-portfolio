@@ -21,12 +21,9 @@ on:
       - index.html
       - privacy.html
       - styles.css
+  # No paths filter on pull_request: the ruleset requires this check, and a required check that never runs blocks every PR that does not touch these files.
   pull_request:
     branches: [main]
-    paths:
-      - index.html
-      - privacy.html
-      - styles.css
   workflow_dispatch: {}
 
 permissions:
