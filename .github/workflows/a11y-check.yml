@@ -17,14 +17,9 @@ on:
       - design-system.html
       - styles.css
       - scripts/a11y-check.js
+  # No paths filter on pull_request: the ruleset requires this check, and a required check that never runs blocks every PR that does not touch these files.
   pull_request:
     branches: [main]
-    paths:
-      - index.html
-      - privacy.html
-      - design-system.html
-      - styles.css
-      - scripts/a11y-check.js
   workflow_dispatch: {}
 
 jobs:
