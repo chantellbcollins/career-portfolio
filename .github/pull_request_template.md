@@ -1,5 +1,5 @@
 ## Intent
-One line: what should be true on the live site after this merges?
+One line: what should be true on the live site after this merge?
 
 ## Door
 - [ ] Two-way: reverts in one step (a text swap, a link, a style value)
