@@ -9,6 +9,7 @@
 <meta name="theme-color" content="#8C6121"><link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="assets/fonts/merriweather-700-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css?v=1715efb6">
+<script src="site.js?v=8980a72a" defer></script>
 </head>
 <body class="bg-bg text-ink font-sans antialiased">
 
@@ -104,104 +105,6 @@
   and if you need a formal legal opinion on GDPR compliance, a qualified lawyer is the right
   person to ask, not this page.</p>
 </div>
-
-<footer class="max-w-5xl mx-auto px-6 py-24 text-base text-ink">
-  <p><span class="font-bold">&copy; 2026 Chantell Collins, <a href="design-system.html" class="text-gold underline hover:text-terracotta">design system</a> included.</span> A few clicks get tracked here once you accept cookies. Timer settings are cleared when you close the tab. See <a href="privacy.html" class="text-gold underline hover:text-terracotta">privacy policy</a> or <button type="button" id="cookieSettingsBtn" class="text-gold underline hover:text-terracotta">cookie settings</button>.</p>
-</footer>
-
-<div id="consentBanner" class="fixed inset-x-0 bottom-0 z-50 hidden border-t border-border tint-bg">
-  <div class="max-w-5xl mx-auto px-6 py-4 flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6" id="consentMain">
-    <p class="text-base text-ink flex-1">This site uses cookies to count a few specific clicks (booking, LinkedIn). See the <a href="privacy.html" class="text-gold underline hover:text-terracotta">privacy page</a> for details.</p>
-    <div class="flex gap-2 shrink-0">
-      <button id="consentReject" class="px-4 py-4 rounded-lg border border-border text-ink hover:bg-border/40 transition text-base">Reject</button>
-      <button id="consentAccept" class="px-4 py-4 rounded-lg bg-gold text-white border border-gold hover:bg-bg hover:text-gold transition text-base">Accept</button>
-    </div>
-  </div>
-  <p id="consentConfirm" class="hidden max-w-5xl mx-auto px-6 py-4 text-base text-ink" role="status"></p>
-</div>
-
-<script>
-/* Google Analytics 4 (stream: chantellcollins.com, G-Y9PWLV04RR), gated by consent.
-   Nothing loads or fires until a visitor clicks Accept on the banner. Only the nav's
-   Book 15-min intro link is tracked here, same event name as index.html. */
-var GA_MEASUREMENT_ID='G-Y9PWLV04RR';
-(function(){
-  var CONSENT_KEY='cc-consent';
-  function loadGA(){
-    window['ga-disable-'+GA_MEASUREMENT_ID]=false;
-    if(window.gaLoaded){gtag('consent','update',{analytics_storage:'granted'});return}
-    window.gaLoaded=true;
-    window.dataLayer=window.dataLayer||[];
-    window.gtag=function(){dataLayer.push(arguments)};
-    gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied'});
-    gtag('consent','update',{analytics_storage:'granted'});
-    gtag('js',new Date());
-    gtag('config',GA_MEASUREMENT_ID);
-    var s=document.createElement('script');
-    s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+GA_MEASUREMENT_ID;
-    document.head.appendChild(s);
-  }
-  function gaEvent(n){if(window.gaLoaded&&window.gtag)gtag('event',n)}
-  window.ccGA={loadGA:loadGA,event:gaEvent};
-  var GA_MAP={cta_schedule_call_clicked:'click_book_calendar'};
-  document.querySelectorAll('[data-t]').forEach(function(el){
-    el.addEventListener('click',function(){
-      if(GA_MAP[el.dataset.t])gaEvent(GA_MAP[el.dataset.t])});
-  });
-  var banner=document.getElementById('consentBanner'),
-      main=document.getElementById('consentMain'),
-      confirmMsg=document.getElementById('consentConfirm'),
-      accept=document.getElementById('consentAccept'),
-      reject=document.getElementById('consentReject'),
-      settingsBtn=document.getElementById('cookieSettingsBtn');
-  // The banner is position:fixed and can be tall enough (wrapped text at
-  // some widths) to cover in-flow content behind it. Reserve exactly its
-  // rendered height as body padding while it's open so nothing sits
-  // underneath it.
-  function showBanner(){
-    if(!banner)return;
-    if(main)main.classList.remove('hidden');
-    if(confirmMsg)confirmMsg.classList.add('hidden');
-    banner.classList.remove('hidden');
-    document.body.style.paddingBottom=banner.offsetHeight+'px';
-  }
-  function hideBanner(){
-    if(!banner)return;
-    banner.classList.add('hidden');
-    document.body.style.paddingBottom='';
-  }
-  // Reject/Accept swap the prompt for a brief confirmation (role="status"
-  // announces it to screen readers too) before the banner closes, so the
-  // choice is visibly acknowledged instead of the banner just vanishing.
-  function confirmChoice(msg){
-    if(!banner||!main||!confirmMsg)return;
-    main.classList.add('hidden');
-    confirmMsg.textContent=msg;
-    confirmMsg.classList.remove('hidden');
-    document.body.style.paddingBottom=banner.offsetHeight+'px';
-    setTimeout(hideBanner,1100);
-  }
-  var choice=null;
-  try{choice=localStorage.getItem(CONSENT_KEY)}catch(e){}
-  if(choice==='granted'){loadGA()}
-  else if(choice!=='denied'){showBanner()}
-  if(accept)accept.addEventListener('click',function(){
-    try{localStorage.setItem(CONSENT_KEY,'granted')}catch(e){}
-    loadGA();confirmChoice('Cookies accepted.')});
-  if(reject)reject.addEventListener('click',function(){
-    try{localStorage.setItem(CONSENT_KEY,'denied')}catch(e){}
-    window['ga-disable-'+GA_MEASUREMENT_ID]=true;
-    if(window.gaLoaded)gtag('consent','update',{analytics_storage:'denied'});
-    confirmChoice('Cookies rejected.')});
-  if(settingsBtn)settingsBtn.addEventListener('click',showBanner);
-  var bannerResizeT;
-  addEventListener('resize',function(){
-    if(!banner||banner.classList.contains('hidden'))return;
-    clearTimeout(bannerResizeT);
-    bannerResizeT=setTimeout(function(){document.body.style.paddingBottom=banner.offsetHeight+'px'},150);
-  });
-})();
-</script>
 
 <script>
 // Nav stays off-screen until the page has scrolled 100px, then slides in and stays
