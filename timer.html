@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chantell's Timer</title>
+<meta name="description" content="A simple focus timer: 40 minutes of focus, then a 15-minute break. You can change both times.">
+<link rel="canonical" href="https://chantellcollins.com/timer">
+<meta name="theme-color" content="#8C6121"><link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="assets/fonts/merriweather-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css?v=3d544df9">
+</head>
+<body class="bg-bg text-ink font-sans antialiased">
+
+<header class="border-b border-border">
+  <div class="max-w-5xl mx-auto px-6 py-4 flex items-center justify-between">
+    <a href="/" class="text-base text-gold hover:text-terracotta py-4">Chantell Collins, MBA</a>
+    <a href="https://calendar.app.google/xoCv8Lis9yX5v6n68" target="_blank" rel="noopener" class="text-base px-4 py-4 rounded-lg bg-gold text-white border border-gold hover:bg-bg hover:text-gold transition">Book 15-min intro</a>
+  </div>
+</header>
+
+<main class="max-w-5xl mx-auto px-6 mt-8 text-center">
+  <h1 class="font-serif font-bold text-[42px] leading-[50px] text-ink">Chantell's Timer</h1>
+  <p class="mt-4 text-base text-ink" id="intro">40 minutes of focus, then a 15-minute break.</p>
+
+  <div class="timer-card">
+    <h2 class="font-serif font-bold text-[26px] leading-[34px] text-ink" id="phase">Focus</h2>
+    <div class="timer-digits" id="digits" role="timer" aria-labelledby="phase">40:00</div>
+    <div class="flex flex-wrap justify-center gap-4 mt-6">
+      <button type="button" class="timer-btn timer-btn-primary" id="toggle">Start</button>
+      <button type="button" class="timer-btn" id="reset">Reset</button>
+      <button type="button" class="timer-btn" id="skip">Skip to break</button>
+    </div>
+    <p class="mt-6 text-base text-ink" id="status" role="status"></p>
+  </div>
+
+  <details class="timer-settings">
+    <summary>Settings</summary>
+    <div class="flex flex-wrap justify-center gap-4 mt-4">
+      <label class="text-base text-ink">Focus minutes
+        <input class="timer-input" type="number" id="focusMin" min="1" max="120" step="1" inputmode="numeric" aria-describedby="settingsError"></label>
+      <label class="text-base text-ink">Break minutes
+        <input class="timer-input" type="number" id="breakMin" min="1" max="60" step="1" inputmode="numeric" aria-describedby="settingsError"></label>
+      <label class="text-base text-ink timer-check"><input type="checkbox" id="sound"> Sound on</label>
+      <button type="button" class="timer-btn" id="defaults">Use 40 and 15</button>
+    </div>
+    <p class="mt-4 text-base timer-error" id="settingsError" role="alert"></p>
+  </details>
+  <p class="mt-6 text-base text-ink">Your settings stay in this browser.</p>
+</main>
+
+<footer class="max-w-5xl mx-auto px-6 py-24 text-base text-ink">
+  <p><span class="font-bold">&copy; 2026 Chantell Collins, <a href="design-system.html" class="text-gold underline hover:text-terracotta">design system</a> included.</span> See <a href="privacy.html" class="text-gold underline hover:text-terracotta">privacy</a>.</p>
+</footer>
+
+<script>
+(function(){
+  var KEY='cc-timer', DEF={focusMin:40,breakMin:15,sound:false};
+  var $=function(id){return document.getElementById(id)};
+  var s={focusMin:40,breakMin:15,sound:false,phase:'focus',running:false,endAt:0,left:40*60000};
+  try{var saved=JSON.parse(localStorage.getItem(KEY));if(saved)for(var k in s)if(k in saved&&typeof saved[k]===typeof s[k])s[k]=saved[k]}catch(e){}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}}
+  function length(p){return (p==='focus'?s.focusMin:s.breakMin)*60000}
+  function fmt(ms){var t=Math.ceil(ms/1000),m=Math.floor(t/60),x=t%60;return (m<10?'0':'')+m+':'+(x<10?'0':'')+x}
+  function name(){return s.phase==='focus'?'Focus':'Break'}
+  function started(){return s.running||s.left<length(s.phase)}
+
+  var audio=null;
+  function ready(){
+    if(!s.sound)return;
+    var A=window.AudioContext||window.webkitAudioContext;
+    if(!A)return;
+    if(!audio)audio=new A();
+    if(audio.state==='suspended')audio.resume();
+  }
+  // Soft two-note chime, made in the browser: no audio file and no licence.
+  function chime(){
+    if(!s.sound||!audio)return;
+    [523.25,659.25].forEach(function(f,i){
+      var o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime+i*0.45;
+      o.type='sine';o.frequency.value=f;
+      g.gain.setValueAtTime(0.0001,t);
+      g.gain.exponentialRampToValueAtTime(0.12,t+0.08);
+      g.gain.exponentialRampToValueAtTime(0.0001,t+1.8);
+      o.connect(g);g.connect(audio.destination);o.start(t);o.stop(t+1.9);
+    });
+  }
+
+  function render(){
+    var text=fmt(s.left);
+    if($('digits').textContent!==text)$('digits').textContent=text;
+    $('phase').textContent=name();
+    $('toggle').textContent=s.running?'Pause':(started()?'Resume':'Start');
+    $('skip').textContent=s.phase==='focus'?'Skip to break':'Skip to focus';
+    $('intro').textContent=s.focusMin+' minutes of focus, then a '+s.breakMin+'-minute break.';
+    document.title=started()?text+' '+name():"Chantell's Timer";
+  }
+
+  function tick(){
+    if(!s.running)return;
+    var now=Date.now(),ended=false;
+    // A sleeping laptop can pass both ends at once, so handle each in turn.
+    while(s.running&&now>=s.endAt){
+      ended=true;
+      if(s.phase==='focus'){
+        s.phase='break';s.endAt+=length('break');
+        $('status').textContent='Focus block done. Your break has started.';
+      }else{
+        s.phase='focus';s.running=false;s.left=length('focus');
+        $('status').textContent='Break over. Press Start when you are ready.';
+      }
+    }
+    if(s.running)s.left=s.endAt-now;
+    if(ended){chime();save()}
+    render();
+  }
+
+  $('toggle').addEventListener('click',function(){
+    ready();
+    if(s.running){s.left=Math.max(0,s.endAt-Date.now());s.running=false}
+    else{s.endAt=Date.now()+s.left;s.running=true;$('status').textContent=''}
+    save();render();
+  });
+  $('reset').addEventListener('click',function(){
+    s.running=false;s.phase='focus';s.left=length('focus');$('status').textContent='';save();render();
+  });
+  $('skip').addEventListener('click',function(){
+    s.phase=s.phase==='focus'?'break':'focus';
+    s.left=length(s.phase);
+    if(s.running)s.endAt=Date.now()+s.left;
+    $('status').textContent='';save();render();
+  });
+
+  function setMinutes(id,max){
+    var el=$(id),v=Number(el.value);
+    if(!Number.isInteger(v)||v<1||v>max){
+      el.setAttribute('aria-invalid','true');
+      $('settingsError').textContent='Use whole minutes from 1 to '+max+'.';
+      return;
+    }
+    el.removeAttribute('aria-invalid');$('settingsError').textContent='';
+    var idle=!started();
+    s[id]=v;
+    if(idle)s.left=length(s.phase);
+    save();render();
+  }
+  $('focusMin').addEventListener('change',function(){setMinutes('focusMin',120)});
+  $('breakMin').addEventListener('change',function(){setMinutes('breakMin',60)});
+  $('sound').addEventListener('change',function(){s.sound=this.checked;save();ready();chime()});
+  $('defaults').addEventListener('click',function(){
+    var idle=!started();
+    s.focusMin=DEF.focusMin;s.breakMin=DEF.breakMin;
+    if(idle)s.left=length(s.phase);
+    $('focusMin').value=s.focusMin;$('breakMin').value=s.breakMin;
+    $('focusMin').removeAttribute('aria-invalid');$('breakMin').removeAttribute('aria-invalid');
+    $('settingsError').textContent='';save();render();
+  });
+
+  $('focusMin').value=s.focusMin;$('breakMin').value=s.breakMin;$('sound').checked=s.sound;
+  // Browsers allow audio only after a click or key press.
+  document.addEventListener('pointerdown',ready);
+  document.addEventListener('keydown',ready);
+  setInterval(tick,250);
+  document.addEventListener('visibilitychange',tick);
+  tick();render();
+})();
+</script>
+
+</body>
+</html>
