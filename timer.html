@@ -42,11 +42,10 @@
       <label class="text-base text-ink">Break minutes
         <input class="timer-input" type="number" id="breakMin" min="1" max="60" step="1" inputmode="numeric" aria-describedby="settingsError"></label>
       <label class="text-base text-ink timer-check"><input type="checkbox" id="sound"> Sound on</label>
-      <button type="button" class="timer-btn" id="defaults">Use 40 and 15</button>
     </div>
     <p class="text-base timer-error" id="settingsError" role="alert"></p>
   </div>
-  <p class="mt-2 text-base text-ink">Your settings stay in this browser.</p>
+  <p class="mt-2 text-base text-ink">Your settings are cleared when you close this tab.</p>
 </main>
 
 <footer class="max-w-5xl mx-auto px-6 py-4 text-base text-ink text-center">
@@ -55,11 +54,12 @@
 
 <script>
 (function(){
-  var KEY='cc-timer', DEF={focusMin:40,breakMin:15,sound:false};
+  var KEY='cc-timer';
   var $=function(id){return document.getElementById(id)};
   var s={focusMin:40,breakMin:15,sound:false,phase:'focus',running:false,endAt:0,left:40*60000};
-  try{var saved=JSON.parse(localStorage.getItem(KEY));if(saved)for(var k in s)if(k in saved&&typeof saved[k]===typeof s[k])s[k]=saved[k]}catch(e){}
-  function save(){try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}}
+  try{var saved=JSON.parse(sessionStorage.getItem(KEY));if(saved)for(var k in s)if(k in saved&&typeof saved[k]===typeof s[k])s[k]=saved[k]}catch(e){}
+  try{localStorage.removeItem(KEY)}catch(e){} // earlier versions kept settings here
+  function save(){try{sessionStorage.setItem(KEY,JSON.stringify(s))}catch(e){}}
   function length(p){return (p==='focus'?s.focusMin:s.breakMin)*60000}
   function fmt(ms){var t=Math.ceil(ms/1000),m=Math.floor(t/60),x=t%60;return (m<10?'0':'')+m+':'+(x<10?'0':'')+x}
   function name(){return s.phase==='focus'?'Focus':'Break'}
@@ -162,14 +162,6 @@
   $('focusMin').addEventListener('change',function(){setMinutes('focusMin',120)});
   $('breakMin').addEventListener('change',function(){setMinutes('breakMin',60)});
   $('sound').addEventListener('change',function(){s.sound=this.checked;save();ready();chime()});
-  $('defaults').addEventListener('click',function(){
-    var idle=!started();
-    s.focusMin=DEF.focusMin;s.breakMin=DEF.breakMin;
-    if(idle)s.left=length(s.phase);
-    $('focusMin').value=s.focusMin;$('breakMin').value=s.breakMin;
-    $('focusMin').removeAttribute('aria-invalid');$('breakMin').removeAttribute('aria-invalid');
-    $('settingsError').textContent='';save();render();
-  });
 
   $('focusMin').value=s.focusMin;$('breakMin').value=s.breakMin;$('sound').checked=s.sound;
   // Browsers allow audio only after a click or key press.
