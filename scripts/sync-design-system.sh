@@ -48,9 +48,9 @@ perl -pi -e "s/(<b>H2:<\\/b> section headers<\\/span><span>Merriweather Bold \\(
 # privacy.html need this. Re-run whenever styles.css changes so returning
 # visitors' browsers fetch the new file instead of serving a stale cached copy.
 CSS_HASH=$(sha256sum "$CSS" | cut -c1-8)
-for f in "$SRC" "privacy.html" "focus.html"; do
+for f in "$SRC" "privacy.html" "timer.html"; do
   perl -pi -e "s/href=\"styles\.css(\\?v=[0-9a-f]+)?\"/href=\"styles.css?v=${CSS_HASH}\"/" "$f"
 done
 
 echo "sync-design-system: done"
-git diff --stat -- "$DS" "$SRC" privacy.html focus.html || true
+git diff --stat -- "$DS" "$SRC" privacy.html timer.html || true
