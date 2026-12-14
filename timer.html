@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Chantell's Timer</title>
-<meta name="description" content="A simple focus timer: 40 minutes of focus, then a 15-minute break. You can change both times.">
+<meta name="description" content="A simple focus timer: a block of focus then a break. You can change both times.">
 <link rel="canonical" href="https://chantellcollins.com/timer">
 <meta name="theme-color" content="#8C6121"><link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="assets/fonts/merriweather-700-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=3d544df9">
+<link rel="stylesheet" href="styles.css?v=e7fe8d10">
 </head>
 <body class="bg-bg text-ink font-sans antialiased">
 
@@ -19,9 +19,9 @@
   </div>
 </header>
 
-<main class="max-w-5xl mx-auto px-6 mt-8 text-center">
+<main class="max-w-5xl mx-auto px-6 mt-4 text-center">
   <h1 class="font-serif font-bold text-[42px] leading-[50px] text-ink">Chantell's Timer</h1>
-  <p class="mt-4 text-base text-ink" id="intro">40 minutes of focus, then a 15-minute break.</p>
+  <p class="text-base text-ink">A block of focus then a break.</p>
 
   <div class="timer-card">
     <h2 class="font-serif font-bold text-[26px] leading-[34px] text-ink" id="phase">Focus</h2>
@@ -31,12 +31,11 @@
       <button type="button" class="timer-btn" id="reset">Reset</button>
       <button type="button" class="timer-btn" id="skip">Skip to break</button>
     </div>
-    <p class="mt-6 text-base text-ink" id="status" role="status"></p>
+    <p class="text-base text-ink timer-status" id="status" role="status"></p>
   </div>
 
-  <details class="timer-settings">
-    <summary>Settings</summary>
-    <div class="flex flex-wrap justify-center gap-4 mt-4">
+  <div class="timer-settings" role="group" aria-label="Settings">
+    <div class="flex flex-wrap justify-center gap-4">
       <label class="text-base text-ink">Focus minutes
         <input class="timer-input" type="number" id="focusMin" min="1" max="120" step="1" inputmode="numeric" aria-describedby="settingsError"></label>
       <label class="text-base text-ink">Break minutes
@@ -44,12 +43,12 @@
       <label class="text-base text-ink timer-check"><input type="checkbox" id="sound"> Sound on</label>
       <button type="button" class="timer-btn" id="defaults">Use 40 and 15</button>
     </div>
-    <p class="mt-4 text-base timer-error" id="settingsError" role="alert"></p>
-  </details>
-  <p class="mt-6 text-base text-ink">Your settings stay in this browser.</p>
+    <p class="text-base timer-error" id="settingsError" role="alert"></p>
+  </div>
+  <p class="mt-2 text-base text-ink">Your settings stay in this browser.</p>
 </main>
 
-<footer class="max-w-5xl mx-auto px-6 py-24 text-base text-ink">
+<footer class="max-w-5xl mx-auto px-6 py-4 text-base text-ink text-center">
   <p><span class="font-bold">&copy; 2026 Chantell Collins, <a href="design-system.html" class="text-gold underline hover:text-terracotta">design system</a> included.</span> See <a href="privacy.html" class="text-gold underline hover:text-terracotta">privacy</a>.</p>
 </footer>
 
@@ -92,7 +91,6 @@
     $('phase').textContent=name();
     $('toggle').textContent=s.running?'Pause':(started()?'Resume':'Start');
     $('skip').textContent=s.phase==='focus'?'Skip to break':'Skip to focus';
-    $('intro').textContent=s.focusMin+' minutes of focus, then a '+s.breakMin+'-minute break.';
     document.title=started()?text+' '+name():"Chantell's Timer";
   }
 
