@@ -48,15 +48,15 @@ perl -pi -e "s/(<b>H2:<\\/b> section headers<\\/span><span>Merriweather Bold \\(
 # privacy.html need this. Re-run whenever styles.css changes so returning
 # visitors' browsers fetch the new file instead of serving a stale cached copy.
 CSS_HASH=$(sha256sum "$CSS" | cut -c1-8)
-for f in "$SRC" "privacy.html" "timer.html"; do
+for f in "$SRC" "privacy.html" "timer.html" "404.html"; do
   perl -pi -e "s/href=\"styles\.css(\\?v=[0-9a-f]+)?\"/href=\"styles.css?v=${CSS_HASH}\"/" "$f"
 done
 
 # site.js holds the global footer, cookie bar and analytics; bust its cache on every page too.
 SITE_HASH=$(sha256sum site.js | cut -c1-8)
-for f in "$SRC" "privacy.html" "timer.html" "$DS"; do
+for f in "$SRC" "privacy.html" "timer.html" "404.html" "$DS"; do
   perl -pi -e "s/src=\"site\.js(\\?v=[0-9a-f]+)?\"/src=\"site.js?v=${SITE_HASH}\"/" "$f"
 done
 
 echo "sync-design-system: done"
-git diff --stat -- "$DS" "$SRC" privacy.html timer.html || true
+git diff --stat -- "$DS" "$SRC" privacy.html timer.html 404.html || true

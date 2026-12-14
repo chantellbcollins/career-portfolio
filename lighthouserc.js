@@ -27,13 +27,13 @@ module.exports = {
   ci: {
     collect: {
       staticDistDir: '.',
-      url: ['/index.html', '/privacy.html', '/design-system.html', '/timer.html'],
+      url: ['/index.html', '/privacy.html', '/design-system.html', '/timer.html', '/404.html'],
       numberOfRuns: 3,
     },
     assert: {
       assertMatrix: [
         {
-          matchingUrlPattern: 'design-system\\.html',
+          matchingUrlPattern: '(design-system|404)\\.html',
           assertions: {
             'categories:performance': ['error', { minScore: 0.7 }],
             'categories:accessibility': ['error', { minScore: 0.95 }],
