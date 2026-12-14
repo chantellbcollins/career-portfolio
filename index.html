@@ -8,7 +8,8 @@
 <link rel="canonical" href="https://chantellcollins.com/">
 <meta name="theme-color" content="#8C6121"><link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="assets/fonts/merriweather-700-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=1715efb6">
+<link rel="stylesheet" href="styles.css?v=628c1c08">
+<script src="site.js?v=8980a72a" defer></script>
 </head>
 <body class="bg-bg text-ink font-sans antialiased">
 
@@ -441,104 +442,11 @@
 
 </div></section>
 
-<footer class="max-w-5xl mx-auto px-6 py-24 text-base text-ink">
-  <p><span class="font-bold">&copy; 2026 Chantell Collins, <a href="design-system.html" class="text-gold underline hover:text-terracotta">design system</a> included.</span> A few clicks get tracked here once you accept cookies. Timer settings are cleared when you close the tab. See <a href="privacy.html" class="text-gold underline hover:text-terracotta">privacy policy</a> or <button type="button" id="cookieSettingsBtn" class="text-gold underline hover:text-terracotta">cookie settings</button>.</p>
-</footer>
-
 <dialog id="videoLightbox" class="lightbox" aria-label="Career Leap Dashboard video">
   <div class="lb-bar"><button type="button" data-video-close class="text-bg border border-border rounded-lg px-4 py-4 text-base">Close</button></div>
   <video controls playsinline preload="none" poster="assets/career-leap-poster.png"><track kind="captions" src="assets/career-leap-captions.vtt" srclang="en" label="English"></video>
   <p class="lb-foot text-base text-bg"><a href="assets/career-leap-transcript.txt" class="underline" target="_blank" rel="noopener">Read the transcript</a></p>
 </dialog>
-
-<div id="consentBanner" class="fixed inset-x-0 bottom-0 z-50 hidden border-t border-border tint-bg">
-  <div class="max-w-5xl mx-auto px-6 py-4 flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6" id="consentMain">
-    <p class="text-base text-ink flex-1">Cookies count booking and LinkedIn clicks. See the <a href="privacy.html" class="text-gold underline hover:text-terracotta">privacy page</a>.</p>
-    <div class="flex gap-2 shrink-0">
-      <button id="consentReject" class="px-4 py-4 rounded-lg border border-border text-ink hover:bg-border/40 transition text-base">Reject</button>
-      <button id="consentAccept" class="px-4 py-4 rounded-lg bg-gold text-white border border-gold hover:bg-bg hover:text-gold transition text-base">Accept</button>
-    </div>
-  </div>
-  <p id="consentConfirm" class="hidden max-w-5xl mx-auto px-6 py-4 text-base text-ink" role="status"></p>
-</div>
-
-<script>
-/* Google Analytics 4 (stream: chantellcollins.com, G-Y9PWLV04RR), gated by consent.
-   Nothing loads or fires until a visitor clicks Accept on the banner. */
-var GA_MEASUREMENT_ID='G-Y9PWLV04RR';
-(function(){
-  var CONSENT_KEY='cc-consent';
-  function loadGA(){
-    window['ga-disable-'+GA_MEASUREMENT_ID]=false;
-    if(window.gaLoaded){gtag('consent','update',{analytics_storage:'granted'});return}
-    window.gaLoaded=true;
-    window.dataLayer=window.dataLayer||[];
-    window.gtag=function(){dataLayer.push(arguments)};
-    gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied'});
-    gtag('consent','update',{analytics_storage:'granted'});
-    gtag('js',new Date());
-    gtag('config',GA_MEASUREMENT_ID);
-    var s=document.createElement('script');
-    s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+GA_MEASUREMENT_ID;
-    document.head.appendChild(s);
-  }
-  function gaEvent(n){if(window.gaLoaded&&window.gtag)gtag('event',n)}
-  window.ccGA={loadGA:loadGA,event:gaEvent};
-
-  var banner=document.getElementById('consentBanner'),
-      main=document.getElementById('consentMain'),
-      confirmMsg=document.getElementById('consentConfirm'),
-      accept=document.getElementById('consentAccept'),
-      reject=document.getElementById('consentReject'),
-      settingsBtn=document.getElementById('cookieSettingsBtn');
-  // The banner is position:fixed and can be tall enough (wrapped text at
-  // some widths) to cover in-flow content behind it, e.g. the last
-  // capability tab at 768px. Reserve exactly its rendered height as body
-  // padding while it's open so nothing ever sits underneath it.
-  function showBanner(){
-    if(!banner)return;
-    if(main)main.classList.remove('hidden');
-    if(confirmMsg)confirmMsg.classList.add('hidden');
-    banner.classList.remove('hidden');
-    document.body.style.paddingBottom=banner.offsetHeight+'px';
-  }
-  function hideBanner(){
-    if(!banner)return;
-    banner.classList.add('hidden');
-    document.body.style.paddingBottom='';
-  }
-  // Reject/Accept swap the prompt for a brief confirmation (role="status"
-  // announces it to screen readers too) before the banner closes, so the
-  // choice is visibly acknowledged instead of the banner just vanishing.
-  function confirmChoice(msg){
-    if(!banner||!main||!confirmMsg)return;
-    main.classList.add('hidden');
-    confirmMsg.textContent=msg;
-    confirmMsg.classList.remove('hidden');
-    document.body.style.paddingBottom=banner.offsetHeight+'px';
-    setTimeout(hideBanner,1100);
-  }
-  var choice=null;
-  try{choice=localStorage.getItem(CONSENT_KEY)}catch(e){}
-  if(choice==='granted'){loadGA()}
-  else if(choice!=='denied'){showBanner()}
-  if(accept)accept.addEventListener('click',function(){
-    try{localStorage.setItem(CONSENT_KEY,'granted')}catch(e){}
-    loadGA();confirmChoice('Cookies accepted.')});
-  if(reject)reject.addEventListener('click',function(){
-    try{localStorage.setItem(CONSENT_KEY,'denied')}catch(e){}
-    window['ga-disable-'+GA_MEASUREMENT_ID]=true;
-    if(window.gaLoaded)gtag('consent','update',{analytics_storage:'denied'});
-    confirmChoice('Cookies rejected.')});
-  if(settingsBtn)settingsBtn.addEventListener('click',showBanner);
-  var bannerResizeT;
-  addEventListener('resize',function(){
-    if(!banner||banner.classList.contains('hidden'))return;
-    clearTimeout(bannerResizeT);
-    bannerResizeT=setTimeout(function(){document.body.style.paddingBottom=banner.offsetHeight+'px'},150);
-  });
-})();
-</script>
 
 <script>
 (function(){
@@ -658,13 +566,11 @@ var GA_MEASUREMENT_ID='G-Y9PWLV04RR';
     [30,60,120].forEach(function(m){if(S.active===m){S.milestones.push('dwell_'+m+'s');console.info('[engagement] dwell_'+m+'s')}})},1000);
   addEventListener('scroll',function(){var h=document.body.scrollHeight-innerHeight;
     var p=h>0?Math.round(scrollY/h*100):100;if(p>S.depth)S.depth=Math.min(p,100)},{passive:true});
-  var GA_MAP={cta_schedule_call_clicked:'click_book_calendar',cta_linkedin_clicked:'click_linkedin_profile'};
   function track(n){
     var isPillar=false;for(var k in EVT){if(EVT[k]===n)isPillar=true}
     if(isPillar){if(S.pillars.indexOf(n)<0)S.pillars.push(n)}
     else if(S.actions.indexOf(n)<0)S.actions.push(n);
     console.info('[engagement] '+n);
-    if(GA_MAP[n]&&window.ccGA)window.ccGA.event(GA_MAP[n]);
   }
   document.querySelectorAll('[data-t]').forEach(function(el){el.addEventListener('click',function(){track(el.dataset.t)})});
   function summary(){return{session_duration_seconds:S.active,max_scroll_depth_percentage:S.depth,
