@@ -6,7 +6,7 @@ const { chromium } = require('playwright');
 const fs = require('fs');
 
 const BASE = process.env.A11Y_BASE_URL || 'http://localhost:8080';
-const PAGES = ['/', '/privacy.html', '/design-system.html', '/timer.html'];
+const PAGES = ['/', '/privacy.html', '/design-system.html', '/timer.html', '/404.html'];
 const axeSource = fs.readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
 
 (async () => {
