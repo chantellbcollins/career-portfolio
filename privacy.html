@@ -29,13 +29,12 @@
   processing, and where data goes.</p>
 
   <h2 class="mt-8 font-serif font-bold text-[26px] leading-[34px] text-ink">What's tracked on this page</h2>
-  <p class="mt-6 text-base leading-relaxed text-ink">This site uses Google Analytics 4 (GA4) solely to count two specific user actions: clicking
+  <p class="mt-6 text-base leading-relaxed text-ink">This site uses Google Analytics 4 (GA4) to count page visits and two specific user actions: clicking
   "Book 15-min intro" and clicking through to LinkedIn. Nothing else on the page is tracked.</p>
 
   <h2 class="mt-8 font-serif font-bold text-[26px] leading-[34px] text-ink">The timer page</h2>
   <p class="mt-6 text-base leading-relaxed text-ink">The <a href="timer.html" class="text-gold underline hover:text-terracotta">timer page</a> keeps your focus and break times, your sound choice and the countdown in your browser's
-  session storage. Your browser deletes them when you close the tab. The timer does not send them anywhere, and the
-  page does not use Google Analytics.</p>
+  session storage. Your browser deletes them when you close the tab.</p>
 
   <h2 class="mt-8 font-serif font-bold text-[26px] leading-[34px] text-ink">Booking a call</h2>
   <p class="mt-6 text-base leading-relaxed text-ink">"Book 15-min intro" directs you to Google Calendar's external scheduling page. That form
@@ -128,11 +127,13 @@ var GA_MEASUREMENT_ID='G-Y9PWLV04RR';
 (function(){
   var CONSENT_KEY='cc-consent';
   function loadGA(){
-    if(window.gaLoaded)return;
+    window['ga-disable-'+GA_MEASUREMENT_ID]=false;
+    if(window.gaLoaded){gtag('consent','update',{analytics_storage:'granted'});return}
     window.gaLoaded=true;
     window.dataLayer=window.dataLayer||[];
     window.gtag=function(){dataLayer.push(arguments)};
-    gtag('consent','default',{analytics_storage:'granted'});
+    gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied'});
+    gtag('consent','update',{analytics_storage:'granted'});
     gtag('js',new Date());
     gtag('config',GA_MEASUREMENT_ID);
     var s=document.createElement('script');
@@ -188,6 +189,8 @@ var GA_MEASUREMENT_ID='G-Y9PWLV04RR';
     loadGA();confirmChoice('Cookies accepted.')});
   if(reject)reject.addEventListener('click',function(){
     try{localStorage.setItem(CONSENT_KEY,'denied')}catch(e){}
+    window['ga-disable-'+GA_MEASUREMENT_ID]=true;
+    if(window.gaLoaded)gtag('consent','update',{analytics_storage:'denied'});
     confirmChoice('Cookies rejected.')});
   if(settingsBtn)settingsBtn.addEventListener('click',showBanner);
   var bannerResizeT;
