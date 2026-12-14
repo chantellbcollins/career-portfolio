@@ -27,7 +27,7 @@ module.exports = {
   ci: {
     collect: {
       staticDistDir: '.',
-      url: ['/index.html', '/privacy.html', '/design-system.html'],
+      url: ['/index.html', '/privacy.html', '/design-system.html', '/focus.html'],
       numberOfRuns: 3,
     },
     assert: {
@@ -42,7 +42,7 @@ module.exports = {
           },
         },
         {
-          matchingUrlPattern: '(index|privacy)\\.html',
+          matchingUrlPattern: '(index|privacy|focus)\\.html',
           assertions: {
             'categories:performance': ['error', { minScore: 0.7 }],
             'categories:accessibility': ['error', { minScore: 0.95 }],
