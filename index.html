@@ -469,11 +469,13 @@ var GA_MEASUREMENT_ID='G-Y9PWLV04RR';
 (function(){
   var CONSENT_KEY='cc-consent';
   function loadGA(){
-    if(window.gaLoaded)return;
+    window['ga-disable-'+GA_MEASUREMENT_ID]=false;
+    if(window.gaLoaded){gtag('consent','update',{analytics_storage:'granted'});return}
     window.gaLoaded=true;
     window.dataLayer=window.dataLayer||[];
     window.gtag=function(){dataLayer.push(arguments)};
-    gtag('consent','default',{analytics_storage:'granted'});
+    gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied'});
+    gtag('consent','update',{analytics_storage:'granted'});
     gtag('js',new Date());
     gtag('config',GA_MEASUREMENT_ID);
     var s=document.createElement('script');
@@ -525,6 +527,8 @@ var GA_MEASUREMENT_ID='G-Y9PWLV04RR';
     loadGA();confirmChoice('Cookies accepted.')});
   if(reject)reject.addEventListener('click',function(){
     try{localStorage.setItem(CONSENT_KEY,'denied')}catch(e){}
+    window['ga-disable-'+GA_MEASUREMENT_ID]=true;
+    if(window.gaLoaded)gtag('consent','update',{analytics_storage:'denied'});
     confirmChoice('Cookies rejected.')});
   if(settingsBtn)settingsBtn.addEventListener('click',showBanner);
   var bannerResizeT;
