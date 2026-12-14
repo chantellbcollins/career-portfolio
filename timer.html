@@ -30,6 +30,7 @@
       <button type="button" class="timer-btn timer-btn-primary" id="toggle">Start</button>
       <button type="button" class="timer-btn" id="reset">Reset</button>
       <button type="button" class="timer-btn" id="skip">Skip to break</button>
+      <button type="button" class="timer-btn hidden" id="stopSound">Stop sound</button>
     </div>
     <p class="text-base text-ink timer-status" id="status" role="status"></p>
   </div>
@@ -72,17 +73,30 @@
     if(!audio)audio=new A();
     if(audio.state==='suspended')audio.resume();
   }
-  // Soft two-note chime, made in the browser: no audio file and no licence.
+  // Soft two-note chime, repeated for about 30 seconds. Made in the browser: no audio file and no licence.
+  var notes=[],hideT=0;
+  function stopSound(){
+    clearTimeout(hideT);
+    notes.forEach(function(o){try{o.stop()}catch(e){}});
+    notes=[];
+    $('stopSound').classList.add('hidden');
+  }
   function chime(){
+    stopSound();
     if(!s.sound||!audio)return;
-    [523.25,659.25].forEach(function(f,i){
-      var o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime+i*0.45;
-      o.type='sine';o.frequency.value=f;
-      g.gain.setValueAtTime(0.0001,t);
-      g.gain.exponentialRampToValueAtTime(0.12,t+0.08);
-      g.gain.exponentialRampToValueAtTime(0.0001,t+1.8);
-      o.connect(g);g.connect(audio.destination);o.start(t);o.stop(t+1.9);
-    });
+    for(var n=0;n<10;n++){
+      [523.25,659.25].forEach(function(f,i){
+        var o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime+n*3+i*0.45;
+        o.type='sine';o.frequency.value=f;
+        g.gain.setValueAtTime(0.0001,t);
+        g.gain.exponentialRampToValueAtTime(0.12,t+0.08);
+        g.gain.exponentialRampToValueAtTime(0.0001,t+2.2);
+        o.connect(g);g.connect(audio.destination);o.start(t);o.stop(t+2.3);
+        notes.push(o);
+      });
+    }
+    $('stopSound').classList.remove('hidden');
+    hideT=setTimeout(stopSound,30000);
   }
 
   function render(){
@@ -113,16 +127,19 @@
     render();
   }
 
+  $('stopSound').addEventListener('click',function(){stopSound();$('toggle').focus()});
   $('toggle').addEventListener('click',function(){
-    ready();
+    stopSound();ready();
     if(s.running){s.left=Math.max(0,s.endAt-Date.now());s.running=false}
     else{s.endAt=Date.now()+s.left;s.running=true;$('status').textContent=''}
     save();render();
   });
   $('reset').addEventListener('click',function(){
+    stopSound();
     s.running=false;s.phase='focus';s.left=length('focus');$('status').textContent='';save();render();
   });
   $('skip').addEventListener('click',function(){
+    stopSound();
     s.phase=s.phase==='focus'?'break':'focus';
     s.left=length(s.phase);
     if(s.running)s.endAt=Date.now()+s.left;
