@@ -53,7 +53,7 @@
 (function(){
   var KEY='cc-timer';
   var $=function(id){return document.getElementById(id)};
-  var s={focusMin:40,breakMin:15,sound:false,phase:'focus',running:false,endAt:0,left:40*60000};
+  var s={focusMin:40,breakMin:15,sound:true,phase:'focus',running:false,endAt:0,left:40*60000};
   try{var saved=JSON.parse(sessionStorage.getItem(KEY));if(saved)for(var k in s)if(k in saved&&typeof saved[k]===typeof s[k])s[k]=saved[k]}catch(e){}
   try{localStorage.removeItem(KEY)}catch(e){} // earlier versions kept settings here
   function save(){try{sessionStorage.setItem(KEY,JSON.stringify(s))}catch(e){}}
