@@ -28,12 +28,12 @@
   document.head.appendChild(style);
 
   document.body.insertAdjacentHTML('beforeend',
-    '<footer id="siteFooter"><p><span class="sf-bold">&copy; 2026 Chantell Collins, <a href="design-system.html">design system</a> included.</span> '+
+    '<footer id="siteFooter"><p><span class="sf-bold">&copy; 2026 Chantell Collins, <a href="design-system">design system</a> included.</span> '+
     'A few clicks get tracked here once you accept cookies. Timer settings are cleared when you close the tab. '+
-    'See <a href="privacy.html">privacy policy</a> or <button type="button" id="cookieSettingsBtn">cookie settings</button>.</p></footer>'+
+    'See <a href="privacy">privacy policy</a> or <button type="button" id="cookieSettingsBtn">cookie settings</button>.</p></footer>'+
     '<div id="consentBanner" role="region" aria-label="Cookie notice">'+
       '<div class="sf-row" id="consentMain">'+
-        '<p>Cookies count page visits, booking clicks and LinkedIn clicks. See the <a href="privacy.html">privacy page</a>.</p>'+
+        '<p>Cookies count page visits, booking clicks and LinkedIn clicks. See the <a href="privacy">privacy page</a>.</p>'+
         '<div class="sf-actions"><button type="button" id="consentReject">Reject</button><button type="button" id="consentAccept">Accept</button></div>'+
       '</div>'+
       '<div class="sf-row" id="consentConfirm" role="status" style="display:none"></div>'+
@@ -57,6 +57,14 @@
   function stopGA(){
     window['ga-disable-'+GA_ID]=true;
     if(window.gaLoaded)window.gtag('consent','update',{analytics_storage:'denied'});
+    // Delete the Google Analytics cookies now, on this host and on each parent domain.
+    document.cookie.split('; ').forEach(function(c){
+      var name=c.split('=')[0],parts=location.hostname.split('.');
+      if(!/^_ga(_|$)/.test(name))return;
+      var end=name+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/';
+      document.cookie=end;
+      for(;parts.length>1;parts.shift())document.cookie=end+';domain=.'+parts.join('.');
+    });
   }
   document.addEventListener('click',function(e){
     var el=e.target.closest&&e.target.closest('[data-t]');

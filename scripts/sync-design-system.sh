@@ -1,9 +1,8 @@
 #!/usr/bin/env bash
-# Syncs a fixed set of "should always mirror index.html" values into
-# design-system.html: type scale (H1/H2 size+line-height) and the capability tab labels. Deliberately narrow
-# scope - it does not touch spacing-scale usage or the prose captions
-# describing component behavior, both of which need human/AI judgment,
-# not mechanical extraction.
+# Copies the type scale numbers from styles.css (the --name, --h1 and --h2
+# variables) into the captions on design-system.html, and refreshes the ?v= hash
+# of each shared file on every page. Deliberately narrow scope: the prose on
+# design-system.html needs human judgment, not mechanical extraction.
 #
 # Usage: scripts/sync-design-system.sh
 # Run from the repo root, or anywhere - it cd's to its own parent/.. first.
@@ -23,32 +22,33 @@ done
 
 fail() { echo "sync-design-system: $1" >&2; exit 1; }
 
-# --- 1. Extract from index.html / styles.css -------------------------------
+# --- 1. Read the type scale from styles.css (rem, 1rem = 16px) --------------
 
-H1_SIZE=$(grep -oP '<h1 class="font-serif font-bold text-\[\K[0-9]+(?=px\] leading-\[)' "$SRC" | head -1)
-H1_LH=$(grep -oP '<h1 class="font-serif font-bold text-\[[0-9]+px\] leading-\[\K[0-9]+(?=px\])' "$SRC" | head -1)
-[ -n "${H1_SIZE:-}" ] && [ -n "${H1_LH:-}" ] || fail "could not find H1 size/line-height in $SRC"
+px() {
+  local v
+  v=$(grep -oP "(?<![\\w-])--$1:\\K[0-9.]+(?=rem)" "$CSS" | head -1)
+  [ -n "${v:-}" ] || fail "could not find --$1 in $CSS"
+  awk "BEGIN{printf \"%g\", $v*16}"
+}
+NAME="$(px name)px / $(px name-lh)px, $(px name-sm)px / $(px name-sm-lh)px below 640px"
+H1="$(px h1)px / $(px h1-lh)px"
+H2="$(px h2)px / $(px h2-lh)px"
 
-H2_SIZE=$(grep -oP '<h2 class="font-serif font-bold text-\[\K[0-9]+(?=px\] leading-\[)' "$SRC" | head -1)
-H2_LH=$(grep -oP '<h2 class="font-serif font-bold text-\[[0-9]+px\] leading-\[\K[0-9]+(?=px\])' "$SRC" | head -1)
-[ -n "${H2_SIZE:-}" ] && [ -n "${H2_LH:-}" ] || fail "could not find H2 size/line-height in $SRC"
+# --- 2. Patch the captions on design-system.html ----------------------------
 
-# --- 2. Patch design-system.html -------------------------------------------
-
-perl -pi -e "s/\\.s-h1\\{font-size:[0-9]+px;line-height:[0-9]+px\\}/.s-h1{font-size:${H1_SIZE}px;line-height:${H1_LH}px}/" "$DS"
-perl -pi -e "s/\\.hero h1\\{font-size:[0-9]+px;line-height:[0-9]+px;margin-top:([0-9]+)px\\}/.hero h1{font-size:${H1_SIZE}px;line-height:${H1_LH}px;margin-top:\${1}px}/" "$DS"
-perl -pi -e "s/(<b>H1:<\\/b> hero name<\\/span><span>Merriweather Bold \\(700\\), )[0-9]+px \\/ [0-9]+px/\${1}${H1_SIZE}px \\/ ${H1_LH}px/" "$DS"
-
-perl -pi -e "s/\\.s-h2\\{font-size:[0-9]+px;line-height:[0-9]+px\\}/.s-h2{font-size:${H2_SIZE}px;line-height:${H2_LH}px}/" "$DS"
-perl -pi -e "s/section\\.doc h2\\{font-size:[0-9]+px;line-height:[0-9]+px\\}/section.doc h2{font-size:${H2_SIZE}px;line-height:${H2_LH}px}/" "$DS"
-perl -pi -e "s/(<b>H2:<\\/b> section headers<\\/span><span>Merriweather Bold \\(700\\), )[0-9]+px \\/ [0-9]+px/\${1}${H2_SIZE}px \\/ ${H2_LH}px/" "$DS"
+patch() {
+  grep -q "data-type=\"$1\"" "$DS" || fail "could not find data-type=\"$1\" in $DS"
+  V="$2" perl -pi -e "s/(<span data-type=\"$1\">)[^<]*/\${1}\$ENV{V}/" "$DS"
+}
+patch name "$NAME"
+patch h1 "$H1"
+patch h2 "$H2"
 
 # --- 3. Cache-bust styles.css on every page that links it -------------------
-# design-system.html has its own inline <style>, so only index.html and
-# privacy.html need this. Re-run whenever styles.css changes so returning
-# visitors' browsers fetch the new file instead of serving a stale cached copy.
+# Re-run whenever a shared file changes, so returning visitors' browsers fetch
+# the new file instead of serving a stale cached copy.
 CSS_HASH=$(sha256sum "$CSS" | cut -c1-8)
-for f in "$SRC" "privacy.html" "timer.html" "404.html"; do
+for f in "$SRC" "privacy.html" "timer.html" "404.html" "$DS"; do
   perl -pi -e "s/href=\"styles\.css(\\?v=[0-9a-f]+)?\"/href=\"styles.css?v=${CSS_HASH}\"/" "$f"
 done
 
@@ -56,6 +56,12 @@ done
 SITE_HASH=$(sha256sum site.js | cut -c1-8)
 for f in "$SRC" "privacy.html" "timer.html" "404.html" "$DS"; do
   perl -pi -e "s/src=\"site\.js(\\?v=[0-9a-f]+)?\"/src=\"site.js?v=${SITE_HASH}\"/" "$f"
+done
+
+# components.js runs the carousel and the topic list.
+COMP_HASH=$(sha256sum components.js | cut -c1-8)
+for f in "$SRC" "$DS"; do
+  perl -pi -e "s/src=\"components\.js(\\?v=[0-9a-f]+)?\"/src=\"components.js?v=${COMP_HASH}\"/" "$f"
 done
 
 echo "sync-design-system: done"
