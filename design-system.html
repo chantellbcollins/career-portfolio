@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#8C6121"><link rel="icon" type="image/svg+xml" href="favicon.svg">
 <meta name="robots" content="noindex, nofollow">
 <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="assets/fonts/merriweather-700-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=4573ee97">
+<link rel="stylesheet" href="styles.css?v=696ede33">
 <style>
 /* Only the parts that show the system. Every pattern itself comes from styles.css. */
 .stack{display:grid;gap:32px}
@@ -27,8 +27,6 @@
 .demo .tint{padding:32px;border-radius:8px}
 .demo-arrows{display:flex;gap:16px;color:var(--gold)}
 .rules{display:grid;gap:24px}
-.rules li{display:grid;grid-template-columns:1.5rem 1fr;gap:16px}
-.rules b{font-weight:700}
 code{font-family:inherit}
 @media (min-width:40em){.scale li{grid-template-columns:8.5rem 96px 1fr;gap:16px;align-items:start}}
 </style>
@@ -63,21 +61,21 @@ code{font-family:inherit}
   <div class="in split">
     <h2>Font types</h2>
     <div class="stack">
-      <p>Four sizes. Merriweather carries the name, page titles, and headings; Inter carries everything else. Never mixed within a tier.</p>
+      <p>Four sizes. Merriweather Bold (700) for the first three, Inter Regular (400) for body.</p>
       <div>
-        <p><b class="label">Name and digits:</b> the home page name, the timer, and the 404 digits. Merriweather Bold (700), <span data-type="name">110px / 118px, 68px / 76px below 640px</span>. The name shrinks to fit its column.</p>
+        <p><b class="label">Name and digits:</b> home page name, timer, 404. <span data-type="name">110px / 118px, 68px / 76px below 640px</span>. Shrinks to fit its column.</p>
         <div class="digits sample">40:00</div>
       </div>
       <div>
-        <p><b class="label">H1:</b> page titles. Merriweather Bold (700), <span data-type="h1">42px / 50px</span>, sentence case.</p>
+        <p><b class="label">H1:</b> page titles, <span data-type="h1">42px / 50px</span>.</p>
         <p class="sample" style="font:700 var(--h1)/var(--h1-lh) Merriweather,Georgia,serif">Page not found</p>
       </div>
       <div>
-        <p><b class="label">H2:</b> section headings, stat titles, and the letters after the name. Merriweather Bold (700), <span data-type="h2">26px / 34px</span>, sentence case.</p>
+        <p><b class="label">H2:</b> section headings, stat titles, letters after the name, <span data-type="h2">26px / 34px</span>.</p>
         <p class="sample" style="font:700 var(--h2)/var(--h2-lh) Merriweather,Georgia,serif">Meet Chantell</p>
       </div>
       <div>
-        <p><b class="label">Body:</b> copy, links, nav, buttons, captions. Inter Regular (400), 16px / 24px, sentence case.</p>
+        <p><b class="label">Body:</b> everything else, 16px / 24px.</p>
         <p class="sample">Known as the calm in the (board)room, I build the operational scaffolding that scales organizations without burning profit or people.</p>
       </div>
       <p><b class="label">Fallbacks:</b> Merriweather, Georgia, serif, and Inter, system-ui, -apple-system, sans-serif.</p>
@@ -89,14 +87,13 @@ code{font-family:inherit}
   <div class="in split">
     <h2>Color tokens</h2>
     <div class="stack">
-      <p>Gold is the clickable signal on every page, never on a stat or plain body text.</p>
       <ul class="swatches">
-        <li><i style="background:var(--bg)"></i>bg #F8F4F2<br>Page background, and the fill a button inverts to on hover.</li>
-        <li><i style="background:var(--tint)"></i>tint #F0EAE6<br>Tint blocks (Rule 03) and the cookie banner.</li>
-        <li><i style="background:var(--ink)"></i>ink #2F241D<br>All headings and body copy. One text color, no opacity variants. 13.81:1 on bg, 12.67:1 on tint.</li>
-        <li><i style="background:var(--gold)"></i>gold #8C6121<br>Links, the primary button, arrows, and topics you can open. 4.99:1 on bg, 4.58:1 on tint.</li>
-        <li><i style="background:var(--terracotta)"></i>terracotta #96482C<br>Hover color for clickable text, and the secondary button. 5.89:1 on bg.</li>
-        <li><i style="background:var(--border)"></i>border #92725C<br>The nav line, the cookie banner, form fields, and quiet buttons. 4.02:1 on bg.</li>
+        <li><i style="background:var(--bg)"></i>bg #F8F4F2<br>Page background, button fill on hover.</li>
+        <li><i style="background:var(--tint)"></i>tint #F0EAE6<br>Tint blocks, cookie banner.</li>
+        <li><i style="background:var(--ink)"></i>ink #2F241D<br>All text. 13.81:1 on bg, 12.67:1 on tint.</li>
+        <li><i style="background:var(--gold)"></i>gold #8C6121<br>Links, main button, arrows, closed topics. 4.99:1 on bg, 4.58:1 on tint.</li>
+        <li><i style="background:var(--terracotta)"></i>terracotta #96482C<br>Hover on links, second button. 5.89:1 on bg.</li>
+        <li><i style="background:var(--border)"></i>border #92725C<br>All 1px lines. 4.02:1 on bg.</li>
       </ul>
     </div>
   </div>
@@ -106,13 +103,13 @@ code{font-family:inherit}
   <div class="in split">
     <h2>Spacing scale</h2>
     <div class="stack">
-      <p>Five values, each tied to a job. Use the step whose job matches, not the nearest number.</p>
+      <p>Choose the step by its job, not the nearest number.</p>
       <ul class="scale">
-        <li><span>Tight, 8px</span><span><i style="width:8px"></i></span><span>Stat title to its text, name to the letters after it, gap between two buttons, gap between image caption lines.</span></li>
-        <li><span>Base, 16px</span><span><i style="width:16px"></i></span><span>Button padding, gaps between paragraphs and list items, image to caption, carousel arrows below their list.</span></li>
-        <li><span>Medium, 24px</span><span><i style="width:24px"></i></span><span>Page gutters, heading to content, gaps between rows in every list of rows or topics.</span></li>
-        <li><span>Large, 32px</span><span><i style="width:32px"></i></span><span>Column gaps, gaps between logos, hero text to its buttons.</span></li>
-        <li><span>Section, 96px</span><span><i style="width:96px"></i></span><span>Between all sections, above and below a button pair, inside and outside a tint block, around the hero and the footer, all screen sizes.</span></li>
+        <li><span>Tight, 8px</span><span><i style="width:8px"></i></span><span>Stat title to its text, name to the letters after it, between buttons, between caption lines.</span></li>
+        <li><span>Base, 16px</span><span><i style="width:16px"></i></span><span>Button padding, between paragraphs and list items, image to caption, list to carousel arrows.</span></li>
+        <li><span>Medium, 24px</span><span><i style="width:24px"></i></span><span>Page gutters, heading to content, between rows and topics.</span></li>
+        <li><span>Large, 32px</span><span><i style="width:32px"></i></span><span>Between columns, between logos, hero text to buttons.</span></li>
+        <li><span>Section, 96px</span><span><i style="width:96px"></i></span><span>Between sections, around button pairs, hero, and footer, inside and outside tint blocks. The same on all screens.</span></li>
       </ul>
     </div>
   </div>
@@ -122,9 +119,8 @@ code{font-family:inherit}
   <div class="in split">
     <h2>Shape and style</h2>
     <div class="prose">
-      <p>Open space separates sections. No divider lines, no cards, no pills, and no bullets.</p>
-      <p><b class="label">Corners:</b> 8px on buttons, images, and form fields. Tint blocks run the full page width with square edges.</p>
-      <p><b class="label">Lines:</b> 1px, only on buttons, form fields, the nav, and the cookie banner.</p>
+      <p><b class="label">Corners:</b> 8px on buttons, images, and fields. Tint blocks are full width with square corners.</p>
+      <p><b class="label">Lines:</b> 1px, only on buttons, fields, the header, and the cookie banner.</p>
     </div>
   </div>
 </section>
@@ -133,11 +129,11 @@ code{font-family:inherit}
   <div class="in split">
     <h2>Layout</h2>
     <div class="prose">
-      <p><b class="label">Section:</b> from 860px, the heading sits in a 200px column on the left and the content on the right, 32px apart. Below 860px they stack.</p>
-      <p><b class="label">Hero:</b> the name beside the portrait from 640px, stacked on phones. The portrait is as tall as the text.</p>
-      <p><b class="label">Home page rhythm:</b> a button pair follows every three or four sections. Praise and Proud member of break up the longer sections.</p>
-      <p><b class="label">Timer and 404:</b> one tint block, centered, on one screen with the footer. The block uses 16px or 24px padding, not 96px, so that it fits.</p>
-      <p><b class="label">Header and footer:</b> the same on every page. The header hides at page load, then slides in and stays fixed after 100px of scroll.</p>
+      <p><b class="label">Section:</b> from 860px, the heading is in a 200px left column beside the content. Below that, they stack.</p>
+      <p><b class="label">Hero:</b> from 640px, the name is beside the portrait, which is as tall as the text. Below that, they stack.</p>
+      <p><b class="label">Home page rhythm:</b> a button pair every three or four sections. Praise and Proud member of break up the longer ones.</p>
+      <p><b class="label">Timer and 404:</b> one centered tint block. Its padding is 16px or 24px, so that it fits one desktop screen with the footer.</p>
+      <p><b class="label">Header and footer:</b> the same on every page. The header appears after 100px of scroll, or on keyboard focus.</p>
     </div>
   </div>
 </section>
@@ -146,10 +142,10 @@ code{font-family:inherit}
   <div class="in split">
     <h2>Components</h2>
     <div class="stack">
-      <p>These are the live styles and scripts from the site.</p>
+      <p>Live examples.</p>
 
       <div>
-        <p><b class="label">Buttons:</b> gold for the main action, terracotta for the second, outline for quiet actions. The fill inverts on hover and the border stays. A pair is centered below a section and full width on phones.</p>
+        <p><b class="label">Buttons:</b> gold for the main action, terracotta for the second, outline for quiet ones. On hover, the fill inverts. A pair is centered between sections, and full width on phones.</p>
         <div class="demo">
         <div class="acts">
           <a class="btn" data-t="cta_schedule_call_clicked" href="https://calendar.app.google/xoCv8Lis9yX5v6n68" target="_blank" rel="noopener">Book 15-min intro</a>
@@ -165,7 +161,7 @@ code{font-family:inherit}
       </div>
 
       <div>
-        <p><b class="label">Carousel:</b> used for the stats and Praise, always on a tint block. The list scrolls by touch, arrow keys, or the two arrows, which move one view. The counter counts views; screen readers hear which items are in view. Stats show four, two, or one with part of the next.</p>
+        <p><b class="label">Carousel:</b> stats and Praise, always on a tint block. Touch, arrow keys, or the arrows move it one view at a time. The counter counts views, and screen readers hear which items are in view. Stats show four, two, or one per view.</p>
         <div class="demo">
           <div class="tint">
             <div class="scr" data-scr>
@@ -184,7 +180,7 @@ code{font-family:inherit}
       </div>
 
       <div>
-        <p><b class="label">Topic list:</b> used for both capability sections and AI-native builds. One panel is open at a time. From 860px the panel sits beside the list and the open topic loses its underline; below 860px it opens under its topic, and a second tap closes it.</p>
+        <p><b class="label">Topic list:</b> one panel is open at a time. From 860px, it is beside the list. Below that, it opens under its topic, and a second tap closes it.</p>
         <div>
           <div class="topics demo" data-topics>
             <h3 style="--r:1"><button type="button" id="demo-1" aria-expanded="true" aria-controls="demo-panel-1">Open topic<span class="tri"></span></button></h3>
@@ -196,7 +192,7 @@ code{font-family:inherit}
       </div>
 
       <div>
-        <p><b class="label">Rows:</b> used for Trajectory, Credentials, and wins. Three columns from 860px, stacked below. Dates are always MM/YYYY, with &ldquo;to&rdquo; between two dates. No lines between rows.</p>
+        <p><b class="label">Rows:</b> Trajectory, Credentials, and wins. Columns from 860px, stacked below. Dates are MM/YYYY, with &ldquo;to&rdquo; between two dates.</p>
         <ul class="rows demo">
           <li><b>AI-Native Operations &amp; Platform Builder</b><span><a href="design-system.html">chantellcollins.com</a></span><span>07/2026 to present</span></li>
           <li><b>Practical AI for Agile Workflows</b><span>Project Management Institute</span><span>08/2026</span></li>
@@ -204,7 +200,7 @@ code{font-family:inherit}
       </div>
 
       <div>
-        <p><b class="label">Logos:</b> grayscale. Centered under a centered heading for As seen on and Proud member of; up to 24px tall beside a win.</p>
+        <p><b class="label">Logos:</b> grayscale. Centered under a centered heading, or up to 24px tall beside a win.</p>
         <div class="logos demo">
           <img src="assets/logos/mailerlite.svg" alt="MailerLite">
           <img src="assets/logos/skyscanner.svg" alt="Skyscanner">
@@ -212,7 +208,7 @@ code{font-family:inherit}
       </div>
 
       <div>
-        <p><b class="label">Arrow:</b> one triangle everywhere, 16px base by 8px tall. Right means next, left means previous, down means a closed topic on phones, up means an open one.</p>
+        <p><b class="label">Arrow:</b> one triangle, 16px by 8px. Left and right move a carousel. On phones, down means closed and up means open.</p>
         <div class="demo demo-arrows"><span class="tri tri-l"></span><span class="tri tri-r"></span><span class="tri tri-d"></span></div>
       </div>
     </div>
@@ -222,22 +218,14 @@ code{font-family:inherit}
 <section id="rules">
   <div class="in split">
     <h2>System rules</h2>
-    <ol class="rules">
-      <li><span>01</span><p><b>Gold means an action is still available:</b> The topic you already have open is ink, not gold. Exception: on the dark video lightbox, the transcript link and Close button use the page background color, because gold fails contrast on ink.</p></li>
-      <li><span>02</span><p><b>Text is flat color and regular weight:</b> Ink stays full-strength, so hierarchy comes from the type scale. Bold is only for Merriweather headings, short labels that end with a colon, and the footer copyright line. Italic is for quotations only.</p></li>
-      <li><span>03</span><p><b>Tint is rare:</b> At most two tint blocks on a page, the stats and Praise on the home page. Everything else sits on the plain background.</p></li>
-      <li><span>04</span><p><b>No pills, cards, bullets, dots, or divider lines:</b> Space, columns, and the type scale do that work.</p></li>
-      <li><span>05</span><p><b>Hover never resizes anything:</b> Buttons keep their border in the base state.</p></li>
-      <li><span>06</span><p><b>No seventh color:</b> Everything draws from the six tokens. One exception: white (#fff) for text and icons on a solid gold or terracotta button.</p></li>
-      <li><span>07</span><p><b>No dark mode:</b> The site has one light palette.</p></li>
-      <li><span>08</span><p><b>No off-scale spacing:</b> Every margin, padding, and gap uses one of the five steps. One exception: the 12px padding on the lightbox transcript link.</p></li>
-      <li><span>09</span><p><b>Keyboard focus is always visible:</b> Every link, button, carousel, and field has a 2px gold outline. A carousel arrow at the end stays focusable, so focus is never lost.</p></li>
-      <li><span>10</span><p><b>Commas separate; a colon only introduces:</b> No pipes or middots. Use a colon only to introduce or give a status, with the word and colon bold. Never mid-sentence, except a colon that introduces a list. Names that contain a colon, like a course title, are exempt.</p></li>
-      <li><span>11</span><p><b>Sentence case:</b> Capitalize the first word and genuine proper nouns (Chantell, Serve Robotics, IBM, PMI-CPMAI). Job titles in Trajectory and capitalized role names in body copy are exempt.</p></li>
-      <li><span>12</span><p><b>Touch targets:</b> Every standalone link and button has a tap area of at least 44px, without overlap; links inside sentences are exempt. This is why list rows use a 24px gap, not 16px.</p></li>
-      <li><span>13</span><p><b>One source for each pattern:</b> Styles live in styles.css, the carousel and topic list in components.js, and the footer and cookie banner in site.js. A page never copies them.</p></li>
-      <li><span>14</span><p><b>Color is never the only cue:</b> A link has an underline, an open topic loses it, and an open topic on phones turns its arrow.</p></li>
-    </ol>
+    <ul class="rules">
+      <li><p><b class="label">Color:</b> Use only the six tokens, plus white (#fff) on solid gold or terracotta buttons. Gold means you can act on it, so an open topic is ink. Color is never the only cue: links are underlined, and an open topic loses its underline or turns its arrow. No dark mode, no opacity variants of ink. On the dark video lightbox, controls use bg.</p></li>
+      <li><p><b class="label">Text:</b> Sentence case, except job titles, role names, and proper nouns. Bold only for Merriweather headings, short labels that end with a colon, and the footer copyright line. Italic only for quotations. Commas separate; a colon only introduces. No pipes or middots.</p></li>
+      <li><p><b class="label">Shape:</b> No pills, cards, bullets, dots, or divider lines. Use space, columns, and type size. At most two tint blocks on a page.</p></li>
+      <li><p><b class="label">Spacing:</b> Only the five steps. One exception: 12px padding on the lightbox transcript link.</p></li>
+      <li><p><b class="label">Interaction:</b> Hover never resizes anything. Keyboard focus always shows a 2px gold outline. Tap areas are at least 44px and never overlap, except links inside sentences.</p></li>
+      <li><p><b class="label">One source:</b> Styles are in styles.css, the carousel and topic list in components.js, the footer and cookie banner in site.js. Pages never copy them.</p></li>
+    </ul>
   </div>
 </section>
 </main>

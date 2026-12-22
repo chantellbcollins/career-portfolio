@@ -42,6 +42,9 @@ main section+.tint{margin-top:96px}
   main .split>h2{margin-bottom:0}
 }
 
+/* The header is off screen at page load. Show it when a keyboard user reaches its links. */
+#siteHeader:has(:focus-visible){transform:none}
+
 /* Buttons */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:16px;border:1px solid var(--gold);border-radius:8px;background:var(--gold);color:#fff;cursor:pointer;transition:background .15s,color .15s}
 .btn:hover{background:var(--bg);color:var(--gold)}
