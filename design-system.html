@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#8C6121"><link rel="icon" type="image/svg+xml" href="favicon.svg">
 <meta name="robots" content="noindex, nofollow">
 <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="assets/fonts/merriweather-700-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=5af064ea">
+<link rel="stylesheet" href="styles.css?v=5ef1e8a4">
 <style>
 /* Only the parts that show the system. Every pattern itself comes from styles.css. */
 .stack{display:grid;gap:32px}
@@ -28,11 +28,13 @@
 .demo-arrows{display:flex;gap:16px;color:var(--gold)}
 .rules{display:grid;gap:24px}
 .demo-card{max-width:309px}
+.demo-build{max-width:476px}
+.demo-build .build{width:100%}
 code{font-family:inherit}
 @media (min-width:40em){.scale li{grid-template-columns:8.5rem 96px 1fr;gap:16px;align-items:start}}
 </style>
 <script src="site.js?v=636504c0" defer></script>
-<script src="components.js?v=61bec7e2" defer></script>
+<script src="components.js?v=75822fd0" defer></script>
 </head>
 <body class="bg-bg text-ink font-sans antialiased">
 
@@ -68,7 +70,7 @@ code{font-family:inherit}
         <p class="sample" style="font:700 var(--h1)/var(--h1-lh) Merriweather,Georgia,serif">Chantell Collins</p>
       </div>
       <div>
-        <p><b class="label">H2:</b> section headings, stat titles, letters after the name, <span data-type="h2">26px / 34px</span>.</p>
+        <p><b class="label">H2:</b> section headings, stat and build titles, letters after the name, <span data-type="h2">26px / 34px</span>.</p>
         <p class="sample" style="font:700 var(--h2)/var(--h2-lh) Merriweather,Georgia,serif">Meet Chantell</p>
       </div>
       <div>
@@ -117,7 +119,7 @@ code{font-family:inherit}
     <h2>Shape and style</h2>
     <div class="prose">
       <p><b class="label">Corners:</b> 8px on buttons, images, fields, and cards. Tint blocks are full width with square corners.</p>
-      <p><b class="label">Lines:</b> 1px, only on buttons, fields, cards, the header, and the cookie banner.</p>
+      <p><b class="label">Lines:</b> 1px, only on buttons, fields, cards, build pictures, the header, and the cookie banner.</p>
     </div>
   </div>
 </section>
@@ -171,7 +173,7 @@ code{font-family:inherit}
     <h2>Content patterns</h2>
     <div class="stack">
       <div>
-        <p><b class="label">Carousel:</b> stats and Praise on a tint block, win cards centered on the plain background. Touch, arrow keys, or the arrows move it one view at a time. The counter counts views, and screen readers hear which items are in view. Stats show four, two, or one per view, wins three, two, or one, Praise one.</p>
+        <p><b class="label">Carousel:</b> stats and Praise on a tint block, wins and builds centered on the plain background. Touch, arrow keys, or the arrows move it one view at a time. The counter counts views, and screen readers hear which items are in view. Stats show four, two, or one per view, wins three, two, or one, builds two or one, Praise one.</p>
         <div class="demo">
           <div class="tint">
             <div class="scr" data-scr>
@@ -212,6 +214,11 @@ code{font-family:inherit}
           <li><b>AI-Native Operations &amp; Platform Builder</b><span><a href="design-system">chantellcollins.com</a></span><span>07/2026 to present</span></li>
           <li><b>Senior Project Manager</b><span>wild</span><span>08/2024 to 01/2025</span></li>
         </ul>
+      </div>
+
+      <div>
+        <p><b class="label">Build:</b> a 16:10 picture with a 1px outline and 8px corners, then an H2-size title, one text, and the tools.</p>
+        <div class="demo demo-build"><div class="build"><div class="shot"><img src="assets/build-ai-harness.jpg" alt="The AI harness as six stacked layers" width="1000" height="750" loading="lazy"></div><h3>AI harness</h3><p>10 scheduled routines and 4 CI pipelines, with human approval before anything ships.</p><p><b class="label">Tools:</b> Claude models</p></div></div>
       </div>
 
       <div>

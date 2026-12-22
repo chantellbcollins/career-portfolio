@@ -19,9 +19,9 @@
 *{min-width:0}
 body{overflow-x:clip}
 main{overflow-wrap:break-word}
-main h1,main h2,main .fig h3{font-family:Merriweather,Georgia,serif;font-weight:700;color:var(--ink);text-wrap:balance}
+main h1,main h2,main .fig h3,main .build h3{font-family:Merriweather,Georgia,serif;font-weight:700;color:var(--ink);text-wrap:balance}
 main h1{font-size:var(--h1);line-height:var(--h1-lh);overflow-wrap:anywhere}
-main h2,main .fig h3{font-size:var(--h2);line-height:var(--h2-lh)}
+main h2,main .fig h3,main .build h3{font-size:var(--h2);line-height:var(--h2-lh)}
 main b,main strong{font-weight:400}
 main b.label{font-weight:700}
 main a:not(.btn),.text-btn{color:var(--gold);text-decoration:underline}
@@ -106,9 +106,19 @@ main .hero h1 span{display:block;margin-top:8px;font-size:var(--h2);line-height:
 .win a:after{content:"";position:absolute;inset:0;border-radius:8px}
 .wins li{width:100%;margin-right:24px}
 .wins li:last-child{margin-right:0}
-.wins .ctl{justify-content:center;margin:16px 0 -16px}
+.wins .ctl,.builds .ctl{justify-content:center;margin:16px 0 -16px}
 @media (min-width:40em){.wins li{width:calc((100% - 24px)/2)}}
 @media (min-width:53.75em){.wins li{width:calc((100% - 48px)/3)}}
+
+/* Builds: a centered carousel. Picture, title, one text, tools. One build per view on phones, two from 640px. */
+.build{width:100%;margin-right:24px;text-align:left}
+.build:last-child{margin-right:0}
+.build h3{margin-top:16px}
+.build p{margin-top:8px}
+.shot{aspect-ratio:16/10;border:1px solid var(--border);border-radius:8px;overflow:hidden}
+.shot img{width:100%;height:100%;object-fit:contain}
+.shot .shift{transform:translateY(8%)} /* centers the poster, which has blank space at the bottom */
+@media (min-width:40em){.build{width:calc((100% - 24px)/2)}}
 
 /* Topic list: one panel open at a time. Below 860px the panel opens under its topic (components.js). */
 .topics{display:grid;row-gap:24px}
@@ -118,9 +128,6 @@ main .hero h1 span{display:block;margin-top:8px;font-size:var(--h2);line-height:
 .topics h3 button[aria-expanded=true]{color:var(--ink)}
 .topics .tri{flex:none;clip-path:polygon(0 4px,16px 4px,8px 12px)}
 .topics [aria-expanded=true] .tri{transform:rotate(180deg)}
-.topics figure img{width:100%;border-radius:8px}
-.topics figcaption{display:grid;gap:8px;margin-top:16px}
-.crop{aspect-ratio:1000/368;object-fit:cover;object-position:50% 30.7%} /* the poster file has blank space around its cards */
 @media (min-width:53.75em){
   .topics{grid-template-columns:minmax(0,14.5rem) minmax(50%,1fr);grid-template-rows:repeat(4,auto) 1fr;column-gap:32px}
   .topics h3{grid-column:1;grid-row:var(--r)}
