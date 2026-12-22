@@ -12,8 +12,6 @@
   /* Type scale. scripts/sync-design-system.sh copies these numbers into design-system.html. */
   --h1:2.625rem;--h1-lh:3.125rem;
   --h2:1.625rem;--h2-lh:2.125rem;
-  --digits:6.875rem;--digits-lh:7.375rem;
-  --digits-sm:4.25rem;--digits-sm-lh:4.75rem;
 }
 *{min-width:0}
 body{overflow-x:clip}
@@ -124,7 +122,7 @@ main .hero h1 span{display:block;margin-top:8px;font-size:var(--h2);line-height:
   .topics h3 button[aria-expanded=false]{text-decoration:underline}
 }
 
-/* Rows: Trajectory and Credentials */
+/* Rows: Trajectory */
 .rows{display:grid;gap:24px}
 .rows li{display:grid}
 .rows span:last-child{font-variant-numeric:tabular-nums}
@@ -156,7 +154,7 @@ main .hero h1 span{display:block;margin-top:8px;font-size:var(--h2);line-height:
 .short-page .tool>.in{padding-top:32px} /* clears the header, which short pages show from the start */
 main.tool h2{margin-bottom:0}
 main.tool section{padding-top:0}
-.digits{font-family:Merriweather,Georgia,serif;font-weight:700;color:var(--ink);font-size:min(var(--digits-sm),24vw);line-height:1.118;font-variant-numeric:tabular-nums}
+.digits{font-family:Merriweather,Georgia,serif;font-weight:700;color:var(--ink);font-size:var(--h1);line-height:var(--h1-lh);font-variant-numeric:tabular-nums}
 .tool .acts{flex-direction:row;flex-wrap:wrap;justify-content:center;margin-top:24px}
 .tool .status{margin-top:24px}
 .tool .status:empty{margin:0}
@@ -169,7 +167,6 @@ main.tool section{padding-top:0}
 @media (min-width:40em){
   .tool{display:flex;flex-direction:column;min-height:calc(100vh - 240px)}
   .tool-body{flex:1 0 auto;display:flex;flex-direction:column;justify-content:center}
-  .digits{font-size:min(var(--digits),24vw);line-height:1.073}
 }
 @media (min-width:40em) and (max-width:899px){.tool{min-height:calc(100vh - 264px)}} /* the footer is one line taller */
 @media (min-width:40em) and (max-height:760px){

@@ -8,14 +8,13 @@
 <meta name="theme-color" content="#8C6121"><link rel="icon" type="image/svg+xml" href="favicon.svg">
 <meta name="robots" content="noindex, nofollow">
 <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="assets/fonts/merriweather-700-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=04dbc421">
+<link rel="stylesheet" href="styles.css?v=c1fc8c24">
 <style>
 /* Only the parts that show the system. Every pattern itself comes from styles.css. */
 .stack{display:grid;gap:32px}
 .badges{display:flex;flex-wrap:wrap;gap:0 8px;margin:8px 0 -16px} /* 16px of tap area above and below each badge */
 .badges a{display:inline-flex;padding-block:16px}
 .badges>img{margin-block:16px}
-.stack .digits{overflow-wrap:anywhere}
 .sample{margin-top:16px}
 .sample .sample,.quote .sample{margin-top:8px}
 .swatches{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:32px}
@@ -62,9 +61,9 @@ code{font-family:inherit}
   <div class="in split">
     <h2>Font types</h2>
     <div class="stack">
-      <p>Three text sizes, and one for digits. Merriweather Bold (700) for headings and digits, Inter Regular (400) for body.</p>
+      <p>Three sizes. Merriweather Bold (700) for headings and digits, Inter Regular (400) for body.</p>
       <div>
-        <p><b class="label">H1:</b> the title of every page, including the name on the home page, <span data-type="h1">42px / 50px</span>.</p>
+        <p><b class="label">H1:</b> every page title, the name on the home page, and the timer and 404 digits, <span data-type="h1">42px / 50px</span>.</p>
         <p class="sample" style="font:700 var(--h1)/var(--h1-lh) Merriweather,Georgia,serif">Page not found</p>
       </div>
       <div>
@@ -74,10 +73,6 @@ code{font-family:inherit}
       <div>
         <p><b class="label">Body:</b> everything else, 16px / 24px.</p>
         <p class="sample">Known as the calm in the (board)room, I build the operational scaffolding that scales organizations without burning profit or people.</p>
-      </div>
-      <div>
-        <p><b class="label">Digits:</b> timer and 404 only, never a heading, <span data-type="digits">110px / 118px, 68px / 76px below 640px</span>.</p>
-        <div class="digits sample">40:00</div>
       </div>
       <p><b class="label">Fallbacks:</b> Merriweather, Georgia, serif, and Inter, system-ui, -apple-system, sans-serif.</p>
     </div>
@@ -194,10 +189,10 @@ code{font-family:inherit}
       </div>
 
       <div>
-        <p><b class="label">Rows:</b> Trajectory and Credentials. Title and organization on two lines, dates on the right from 860px, stacked below. Dates are MM/YYYY, with &ldquo;to&rdquo; between two dates.</p>
+        <p><b class="label">Rows:</b> Trajectory. Title and organization on two lines, dates on the right from 860px, stacked below. Dates are MM/YYYY, with &ldquo;to&rdquo; between two dates.</p>
         <ul class="rows demo">
           <li><b>AI-Native Operations &amp; Platform Builder</b><span><a href="design-system">chantellcollins.com</a></span><span>07/2026 to present</span></li>
-          <li><b>Practical AI for Agile Workflows</b><span>Project Management Institute</span><span>08/2026</span></li>
+          <li><b>Senior Project Manager</b><span>wild</span><span>08/2024 to 01/2025</span></li>
         </ul>
       </div>
 
