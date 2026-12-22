@@ -10,9 +10,12 @@
 :root{
   --bg:#f8f4f2;--tint:#f0eae6;--ink:#2f241d;--border:#92725c;--gold:#8c6121;--terracotta:#96482c;
   /* Type scale. scripts/sync-design-system.sh copies these numbers into design-system.html. */
-  --h1:2.625rem;--h1-lh:3.125rem;
+  --h1-lg:4.25rem;--h1-lg-lh:4.75rem;
+  --h1-sm:2.625rem;--h1-sm-lh:3.125rem;
+  --h1:var(--h1-sm);--h1-lh:var(--h1-sm-lh);
   --h2:1.625rem;--h2-lh:2.125rem;
 }
+@media (min-width:40em){:root{--h1:var(--h1-lg);--h1-lh:var(--h1-lg-lh)}}
 *{min-width:0}
 body{overflow-x:clip}
 main{overflow-wrap:break-word}
@@ -30,7 +33,7 @@ main ul:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
 main section{padding-top:96px;scroll-margin-top:96px}
 main section h2{margin-bottom:24px}
 main .tint{background:var(--tint);padding-block:96px}
-main section+.tint{margin-top:96px}
+main section+.tint,main .cta+.tint{margin-top:96px}
 .prose p+p{margin-top:16px}
 .prose a{overflow-wrap:anywhere}
 .page-top{padding-top:96px}
@@ -60,7 +63,7 @@ main section+.tint{margin-top:96px}
   .cta .acts{justify-content:center}
 }
 
-/* Hero: name beside the portrait from 640px, stacked on phones */
+/* Hero: name and buttons beside the portrait from 640px. On phones: name, portrait, buttons. */
 .hero{padding-block:96px}
 main .hero h1 span{display:block;margin-top:8px;font-size:var(--h2);line-height:var(--h2-lh)}
 .hero p{margin-top:24px}
@@ -68,8 +71,10 @@ main .hero h1 span{display:block;margin-top:8px;font-size:var(--h2);line-height:
 .portrait{margin-top:32px;border-radius:8px;overflow:hidden;aspect-ratio:1/1.1}
 .portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 34%}
 @media (min-width:40em){
-  .hero .in{display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:32px;align-items:center}
-  .portrait{position:relative;margin:0;aspect-ratio:auto;height:100%;min-height:340px}
+  .hero .in{display:grid;grid-template-columns:minmax(0,1fr) 240px;column-gap:32px}
+  .hero .in>:first-child{align-self:end}
+  .hero .acts{align-self:start;align-content:start}
+  .portrait{grid-column:2;grid-row:1/3;position:relative;margin:0;aspect-ratio:auto;height:100%;min-height:340px}
   .portrait img{position:absolute;inset:0;object-position:50% 24%}
 }
 @media (min-width:53.75em){.hero .in{grid-template-columns:minmax(0,1fr) 300px}}
@@ -93,13 +98,16 @@ main .hero h1 span{display:block;margin-top:8px;font-size:var(--h2);line-height:
 @media (min-width:40em){.fig{width:calc((100% - 32px)/2)}}
 @media (min-width:53.75em){.fig{width:max(calc((100% - 96px)/4),11rem)}}
 
-/* Wins: a centered carousel on the plain background. One win per view on phones, three from 640px. */
-.wins li{width:100%;margin-right:32px}
+/* Win cards: a centered carousel of outlined cards. One card per view on phones, two from 640px, three from 860px. The whole card is the link. */
+.win{position:relative;display:grid;gap:16px;align-content:start;justify-items:center;padding:24px 16px;border:1px solid var(--border);border-radius:8px}
+.win img{height:32px;width:auto;filter:grayscale(1)}
+.win p{text-wrap:balance}
+.win a:after{content:"";position:absolute;inset:0;border-radius:8px}
+.wins li{width:100%;margin-right:24px}
 .wins li:last-child{margin-right:0}
-.wins img{height:32px;width:auto;margin-inline:auto;filter:grayscale(1)}
-.wins a{display:inline-block;padding-block:16px;text-wrap:balance}
-.wins .ctl{justify-content:center;margin:0 0 -16px}
-@media (min-width:40em){.wins li{width:calc((100% - 64px)/3)}}
+.wins .ctl{justify-content:center;margin:16px 0 -16px}
+@media (min-width:40em){.wins li{width:calc((100% - 24px)/2)}}
+@media (min-width:53.75em){.wins li{width:calc((100% - 48px)/3)}}
 
 /* Topic list: one panel open at a time. Below 860px the panel opens under its topic (components.js). */
 .topics{display:grid;row-gap:24px}
@@ -109,7 +117,6 @@ main .hero h1 span{display:block;margin-top:8px;font-size:var(--h2);line-height:
 .topics h3 button[aria-expanded=true]{color:var(--ink)}
 .topics .tri{flex:none;clip-path:polygon(0 4px,16px 4px,8px 12px)}
 .topics [aria-expanded=true] .tri{transform:rotate(180deg)}
-.topics li+li{margin-top:16px}
 .topics figure img{width:100%;border-radius:8px}
 .topics figcaption{display:grid;gap:8px;margin-top:16px}
 .crop{aspect-ratio:1000/368;object-fit:cover;object-position:50% 30.7%} /* the poster file has blank space around its cards */
@@ -137,6 +144,7 @@ main .hero h1 span{display:block;margin-top:8px;font-size:var(--h2);line-height:
 
 /* Logo sections, centered */
 .strip{text-align:center}
+main .hero+.strip{padding-top:0} /* As seen on stays in the first desktop screen */
 .logos{display:grid;grid-template-columns:1fr 1fr;align-items:center;justify-items:center;gap:24px}
 .logos img{height:28px;width:auto;filter:grayscale(1)}
 .logos-badges{display:flex;justify-content:center;gap:16px}
@@ -151,7 +159,6 @@ main .hero h1 span{display:block;margin-top:8px;font-size:var(--h2);line-height:
 /* Timer and 404: centered on the plain background, one screen with the global footer (240px) */
 .tool{text-align:center;padding-top:96px}
 .tool-body{margin-top:24px}
-.short-page .tool>.in{padding-top:32px} /* clears the header, which short pages show from the start */
 main.tool h2{margin-bottom:0}
 main.tool section{padding-top:0}
 .digits{font-family:Merriweather,Georgia,serif;font-weight:700;color:var(--ink);font-size:var(--h1);line-height:var(--h1-lh);font-variant-numeric:tabular-nums}
@@ -170,7 +177,6 @@ main.tool section{padding-top:0}
 }
 @media (min-width:40em) and (max-width:899px){.tool{min-height:calc(100vh - 264px)}} /* the footer is one line taller */
 @media (min-width:40em) and (max-height:760px){
-  .short-page .tool>.in{padding-top:0}
   .tool-body{margin-top:16px}
   .tool .acts,.settings{margin-top:16px}
 }

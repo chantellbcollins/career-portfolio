@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Copies the type scale numbers from styles.css (the --h1 and --h2
-# variables) into the captions on design-system.html, and refreshes the ?v= hash
+# Copies the type scale numbers from styles.css (the --h1-lg,
+# --h1-sm and --h2 variables) into the captions on design-system.html, and refreshes the ?v= hash
 # of each shared file on every page. Deliberately narrow scope: the prose on
 # design-system.html needs human judgment, not mechanical extraction.
 #
@@ -30,7 +30,7 @@ px() {
   [ -n "${v:-}" ] || fail "could not find --$1 in $CSS"
   awk "BEGIN{printf \"%g\", $v*16}"
 }
-H1="$(px h1)px / $(px h1-lh)px"
+H1="$(px h1-lg)px / $(px h1-lg-lh)px, $(px h1-sm)px / $(px h1-sm-lh)px below 640px"
 H2="$(px h2)px / $(px h2-lh)px"
 
 # --- 2. Patch the captions on design-system.html ----------------------------
