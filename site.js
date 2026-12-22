@@ -1,4 +1,4 @@
-/* The one global footer, cookie bar and Google Analytics setup for every page.
+/* The one global header behavior, footer, cookie bar and Google Analytics setup for every page.
    Change them here only. Each page loads this file with <script src="site.js" defer></script>.
    It carries its own styles, so it looks the same whatever CSS a page uses. */
 (function(){
@@ -7,6 +7,7 @@
   var EVENTS={cta_schedule_call_clicked:'click_book_calendar',cta_linkedin_clicked:'click_linkedin_profile'};
 
   var css=
+    'html{overflow-y:scroll}'+ // short pages keep the scrollbar, so they line up with long ones
     '#siteFooter{box-sizing:border-box;max-width:1024px;margin:0 auto;padding:96px 24px;text-align:left}'+
     '#siteFooter,#consentBanner{font:400 16px/24px Inter,system-ui,-apple-system,sans-serif;color:#2f241d}'+
     '#siteFooter p,#consentBanner p{margin:0;font:inherit;color:inherit}'+
@@ -38,6 +39,29 @@
       '</div>'+
       '<div class="sf-row" id="consentConfirm" role="status" style="display:none"></div>'+
     '</div>');
+
+  // Header: off screen until the page has scrolled 100px, then it slides in and stays.
+  // A page too short to scroll that far shows it from the start.
+  var header=document.getElementById('siteHeader');
+  if(header){
+    var short=false;
+    var updateHeader=function(){
+      var on=short||scrollY>100;
+      header.classList.toggle('-translate-y-full',!on);
+      header.classList.toggle('translate-y-0',on);
+    };
+    var measure=function(){
+      var root=document.documentElement;
+      root.classList.remove('short-page');
+      short=root.scrollHeight-innerHeight<=100;
+      root.classList.toggle('short-page',short);
+      updateHeader();
+    };
+    measure();
+    addEventListener('load',measure);
+    addEventListener('resize',measure);
+    addEventListener('scroll',updateHeader,{passive:true});
+  }
 
   // Google Analytics 4 in basic consent mode: nothing loads until a visitor accepts.
   function loadGA(){
