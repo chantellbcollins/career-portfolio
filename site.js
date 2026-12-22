@@ -109,4 +109,10 @@
   var saved=null;
   try{saved=localStorage.getItem(CONSENT_KEY)}catch(e){}
   if(saved==='granted')loadGA();else if(saved!=='denied')show();
+
+  // The page source has no full email address, so simple spam bots do not find one. People get a normal link.
+  document.querySelectorAll('[data-mail]').forEach(function(el){
+    var address=el.textContent.replace(' (at) ','@').replace(' (dot) ','.'),a=document.createElement('a');
+    a.href='mailto:'+address;a.textContent=address;el.replaceWith(a);
+  });
 })();
