@@ -124,7 +124,7 @@ main .hero h1 span{display:block;margin-top:8px;font-size:var(--h2);line-height:
   .topics h3 button[aria-expanded=false]{text-decoration:underline}
 }
 
-/* Rows: Trajectory and Credentials */
+/* Rows: Trajectory */
 .rows{display:grid;gap:24px}
 .rows li{display:grid}
 .rows span:last-child{font-variant-numeric:tabular-nums}
