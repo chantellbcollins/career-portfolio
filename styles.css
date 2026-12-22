@@ -99,7 +99,8 @@ main .hero h1 span{display:block;margin-top:8px;font-size:var(--h2);line-height:
 @media (min-width:53.75em){.fig{width:max(calc((100% - 96px)/4),11rem)}}
 
 /* Win cards: a centered carousel of outlined cards. One card per view on phones, two from 640px, three from 860px. The whole card is the link. */
-.win{position:relative;display:grid;gap:16px;align-content:start;justify-items:center;padding:24px 16px;border:1px solid var(--border);border-radius:8px}
+.card{border:1px solid var(--border);border-radius:8px;padding:24px 16px}
+.win{position:relative;display:grid;gap:16px;align-content:start;justify-items:center}
 .win img{height:32px;width:auto;filter:grayscale(1)}
 .win p{text-wrap:balance}
 .win a:after{content:"";position:absolute;inset:0;border-radius:8px}
@@ -162,9 +163,11 @@ main .hero+.strip{padding-top:0} /* As seen on stays in the first desktop screen
   .logos-badges img:nth-child(2){height:44px}
 }
 
-/* Timer and 404: centered on the plain background, one screen with the global footer (240px) */
+/* Timer and 404: a centered card on the plain background, one screen with the global footer (240px) */
 .tool{text-align:center;padding-top:96px}
 .tool-body{margin-top:24px}
+.tool-body .in{width:100%}
+.tool .card{max-width:640px;margin-inline:auto;padding-block:32px}
 main.tool h2{margin-bottom:0}
 main.tool section{padding-top:0}
 .digits{font-family:Merriweather,Georgia,serif;font-weight:700;color:var(--ink);font-size:var(--h1);line-height:var(--h1-lh);font-variant-numeric:tabular-nums}
@@ -184,6 +187,7 @@ main.tool section{padding-top:0}
 @media (min-width:40em) and (max-width:899px){.tool{min-height:calc(100vh - 264px)}} /* the footer is one line taller */
 @media (min-width:40em) and (max-height:760px){
   .tool-body{margin-top:16px}
+  .tool .card{padding-block:16px}
   .tool .acts,.settings{margin-top:16px}
 }
 

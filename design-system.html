@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#8C6121"><link rel="icon" type="image/svg+xml" href="favicon.svg">
 <meta name="robots" content="noindex, nofollow">
 <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="assets/fonts/merriweather-700-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=69a9ffdf">
+<link rel="stylesheet" href="styles.css?v=5af064ea">
 <style>
 /* Only the parts that show the system. Every pattern itself comes from styles.css. */
 .stack{display:grid;gap:32px}
@@ -65,7 +65,7 @@ code{font-family:inherit}
       <p>Three sizes. Merriweather Bold (700) for headings and digits, Inter Regular (400) for body.</p>
       <div>
         <p><b class="label">H1:</b> every page title, the name on the home page, and the timer and 404 digits, <span data-type="h1">68px / 76px, 42px / 50px below 640px</span>.</p>
-        <p class="sample" style="font:700 var(--h1)/var(--h1-lh) Merriweather,Georgia,serif">Page not found</p>
+        <p class="sample" style="font:700 var(--h1)/var(--h1-lh) Merriweather,Georgia,serif">Chantell Collins</p>
       </div>
       <div>
         <p><b class="label">H2:</b> section headings, stat titles, letters after the name, <span data-type="h2">26px / 34px</span>.</p>
@@ -117,7 +117,7 @@ code{font-family:inherit}
     <h2>Shape and style</h2>
     <div class="prose">
       <p><b class="label">Corners:</b> 8px on buttons, images, fields, and cards. Tint blocks are full width with square corners.</p>
-      <p><b class="label">Lines:</b> 1px, only on buttons, fields, win cards, the header, and the cookie banner.</p>
+      <p><b class="label">Lines:</b> 1px, only on buttons, fields, cards, the header, and the cookie banner.</p>
     </div>
   </div>
 </section>
@@ -129,7 +129,7 @@ code{font-family:inherit}
       <p><b class="label">Section:</b> from 860px, the heading is in a 200px left column beside the content. Below that, they stack.</p>
       <p><b class="label">Hero:</b> from 640px, the name and buttons are beside the portrait, which is as tall as they are. Below that, the order is name, portrait, buttons.</p>
       <p><b class="label">Home page rhythm:</b> As seen on is in the first desktop screen. There are three button pairs: in the hero, near the middle, and before Trajectory. Proud member of closes the page.</p>
-      <p><b class="label">Timer and 404:</b> centered on the plain background, one desktop screen with the footer.</p>
+      <p><b class="label">Timer and 404:</b> a centered card on the plain background, one desktop screen with the footer.</p>
       <p><b class="label">Header and footer:</b> the footer is the same on every page. The header is on every page except the timer and 404. It appears after 100px of scroll or on keyboard focus.</p>
     </div>
   </div>
@@ -190,8 +190,8 @@ code{font-family:inherit}
       </div>
 
       <div>
-        <p><b class="label">Card:</b> only for wins. 1px outline, 8px corners, 24px inside (16px at the sides), one logo and one link. The whole card is the link.</p>
-        <div class="demo strip demo-card"><div class="win"><img src="assets/logos/serve-robotics.svg" alt="" height="32"><p><a href="https://www.awwwards.com/sites/serve-robotics" target="_blank" rel="noopener">Serve Robotics won the Awwwards site of the day.</a></p></div></div>
+        <p><b class="label">Card:</b> only for wins, the timer, and 404. 1px outline, 8px corners. A win card has one logo and one link, and the whole card is the link.</p>
+        <div class="demo strip demo-card"><div class="card win"><img src="assets/logos/serve-robotics.svg" alt="" height="32"><p><a href="https://www.awwwards.com/sites/serve-robotics" target="_blank" rel="noopener">Serve Robotics won the Awwwards site of the day.</a></p></div></div>
       </div>
 
       <div>
@@ -231,7 +231,7 @@ code{font-family:inherit}
     <ul class="rules">
       <li><p><b class="label">Color:</b> Use only the six tokens, plus white (#fff) on solid gold or terracotta buttons. Gold means you can act on it, so an open topic is ink. Color is never the only cue: links are underlined, and an open topic loses its underline or turns its arrow. No dark mode, no opacity variants of ink. On the dark video lightbox, controls use bg.</p></li>
       <li><p><b class="label">Text:</b> Sentence case, except job titles, role names, and proper nouns. Bold only for Merriweather headings, short labels that end with a colon, and the footer copyright line. Italic only for quotations. Commas separate; a colon only introduces. No pipes or middots.</p></li>
-      <li><p><b class="label">Shape:</b> No pills, bullets, dots, or divider lines. Cards only for wins. Use space, columns, and type size. Tint blocks only for the stats and Praise.</p></li>
+      <li><p><b class="label">Shape:</b> No pills, bullets, dots, or divider lines. Cards only for wins, the timer, and 404. Use space, columns, and type size. Tint blocks only for the stats and Praise.</p></li>
       <li><p><b class="label">Spacing:</b> Only the five steps. One exception: 12px padding on the lightbox transcript link.</p></li>
       <li><p><b class="label">Interaction:</b> Hover never resizes anything. Keyboard focus always shows a 2px gold outline. Tap areas are at least 44px and never overlap, except links inside sentences.</p></li>
       <li><p><b class="label">One source:</b> Styles are in styles.css, the carousel and topic list in components.js, header behavior, footer, and cookie banner in site.js. Pages never copy them.</p></li>
