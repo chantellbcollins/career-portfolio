@@ -127,7 +127,7 @@ main .hero h1 span{display:block;margin-top:8px;font-size:var(--h2);line-height:
 .topics .tri{flex:none;clip-path:polygon(0 4px,16px 4px,8px 12px)}
 .topics [aria-expanded=true] .tri{transform:rotate(180deg)}
 @media (min-width:53.75em){
-  .topics{grid-template-columns:minmax(0,14.5rem) minmax(50%,1fr);grid-template-rows:repeat(8,auto) 1fr;column-gap:32px}
+  .topics{grid-template-columns:minmax(0,14.5rem) minmax(50%,1fr);grid-template-rows:repeat(4,auto) 1fr;column-gap:32px}
   .topics h3{grid-column:1;grid-row:var(--r)}
   .topics [role=region]{grid-column:2;grid-row:1/-1}
   .topics .tri,.topics [aria-expanded=true] .tri{transform:none;clip-path:polygon(4px 0,12px 8px,4px 16px)}
