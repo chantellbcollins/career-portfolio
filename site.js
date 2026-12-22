@@ -40,26 +40,15 @@
       '<div class="sf-row" id="consentConfirm" role="status" style="display:none"></div>'+
     '</div>');
 
-  // Header: off screen until the page has scrolled 100px, then it slides in and stays.
-  // A page too short to scroll that far shows it from the start.
+  // Header: off screen until the page has scrolled 100px, then it slides in and stays. The timer and 404 pages have none.
   var header=document.getElementById('siteHeader');
   if(header){
-    var short=false;
     var updateHeader=function(){
-      var on=short||scrollY>100;
+      var on=scrollY>100;
       header.classList.toggle('-translate-y-full',!on);
       header.classList.toggle('translate-y-0',on);
     };
-    var measure=function(){
-      var root=document.documentElement;
-      root.classList.remove('short-page');
-      short=root.scrollHeight-innerHeight<=100;
-      root.classList.toggle('short-page',short);
-      updateHeader();
-    };
-    measure();
-    addEventListener('load',measure);
-    addEventListener('resize',measure);
+    updateHeader();
     addEventListener('scroll',updateHeader,{passive:true});
   }
 
