@@ -18,11 +18,9 @@
 .sample{margin-top:16px}
 .sample .sample,.quote .sample{margin-top:8px}
 .swatches{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:32px}
-.swatches i{display:block;height:96px;margin-bottom:16px;border:1px solid var(--border);border-radius:8px}
+.swatches i{display:block;height:96px;margin-bottom:16px;border-radius:8px}
 .scale{display:grid;gap:24px}
 .scale li{display:grid;gap:8px}
-.gap{display:flex}
-.gap i{width:24px;height:24px;border-radius:8px;background:var(--border)}
 .demo{margin-top:16px}
 .demo.topics{grid-template-rows:auto 1fr}
 .demo .tint{padding:24px}
@@ -33,7 +31,7 @@
 .demo-build{max-width:476px}
 .demo-build .build{width:100%}
 code{font-family:inherit}
-@media (min-width:40em){.scale li{grid-template-columns:8.5rem 144px 1fr;gap:16px;align-items:start}}
+@media (min-width:40em){.scale li{grid-template-columns:8.5rem 1fr;gap:16px;align-items:start}}
 </style>
 <script src="site.js?v=9b34c0b3" defer></script>
 <script src="components.js?v=75822fd0" defer></script>
@@ -89,7 +87,7 @@ code{font-family:inherit}
     <h2>Color tokens</h2>
     <div class="stack">
       <ul class="swatches">
-        <li><i style="background:var(--bg)"></i>bg #F8F4F2<br>Page background, fields, button fill on hover.</li>
+        <li><i style="background:var(--bg);border:1px solid var(--border)"></i>bg #F8F4F2<br>Page background, fields, button fill on hover.</li>
         <li><i style="background:var(--tint)"></i>tint #F0EAE6<br>Tint blocks, cookie banner.</li>
         <li><i style="background:var(--ink)"></i>ink #2F241D<br>All text. 13.81:1 on bg, 12.67:1 on tint.</li>
         <li><i style="background:var(--gold)"></i>gold #8C6121<br>Links, main button, arrows, closed topics. 4.99:1 on bg, 4.58:1 on tint.</li>
@@ -104,13 +102,13 @@ code{font-family:inherit}
   <div class="in split">
     <h2>Spacing scale</h2>
     <div class="stack">
-      <p>Choose the step by its job, not the nearest number. The space between the two blocks is the step.</p>
+      <p>Choose the step by its job, not the nearest number.</p>
       <ul class="scale">
-        <li><span>Tight, 8px</span><span class="gap" style="gap:8px"><i></i><i></i></span><span>Stat title to its text, name to the letters after it, timer label to digits, between buttons, between caption lines.</span></li>
-        <li><span>Base, 16px</span><span class="gap" style="gap:16px"><i></i><i></i></span><span>Button padding, between paragraphs and list items, image to caption, list to carousel arrows.</span></li>
-        <li><span>Medium, 24px</span><span class="gap" style="gap:24px"><i></i><i></i></span><span>Page gutters, heading to content, between rows and topics, between timer parts.</span></li>
-        <li><span>Large, 32px</span><span class="gap" style="gap:32px"><i></i><i></i></span><span>Between columns, logos, and design system entries, hero text to buttons.</span></li>
-        <li><span>Section, 96px</span><span class="gap" style="gap:96px"><i></i><i></i></span><span>Between sections, around button pairs, hero, and footer, inside and outside tint blocks. The same on all screens.</span></li>
+        <li><span>Tight, 8px</span><span>Stat title to its text, name to the letters after it, timer label to digits, between buttons, between caption lines.</span></li>
+        <li><span>Base, 16px</span><span>Button padding, between paragraphs and list items, image to caption, list to carousel arrows.</span></li>
+        <li><span>Medium, 24px</span><span>Page gutters, heading to content, between rows and topics, between timer parts.</span></li>
+        <li><span>Large, 32px</span><span>Between columns, logos, and design system entries, hero text to buttons.</span></li>
+        <li><span>Section, 96px</span><span>Between sections, around button pairs, hero, and footer, inside and outside tint blocks. The same on all screens.</span></li>
       </ul>
     </div>
   </div>
@@ -121,7 +119,7 @@ code{font-family:inherit}
     <h2>Shape and style</h2>
     <div class="prose">
       <p><b class="label">Corners:</b> 8px on buttons, images, fields, and cards. Tint blocks are full width with square corners.</p>
-      <p><b class="label">Lines:</b> 1px, only on buttons, fields, cards, build pictures, color samples, the header, and the cookie banner.</p>
+      <p><b class="label">Lines:</b> 1px, only on buttons, fields, cards, build pictures, the bg color sample, the header, and the cookie banner.</p>
     </div>
   </div>
 </section>
@@ -201,7 +199,7 @@ code{font-family:inherit}
       </div>
 
       <div>
-        <p><b class="label">Card:</b> use sparingly, only for wins, the timer, and 404. 1px outline, 8px corners. A win card has one logo and one link, and the whole card is the link.</p>
+        <p><b class="label">Card:</b> use sparingly, only for wins, the timer, 404, and inside dashboard and harness pictures. 1px outline, 8px corners. A win card has one logo and one link, and the whole card is the link.</p>
         <div class="demo strip demo-card"><div class="card win"><img src="assets/logos/serve-robotics.svg" alt="" height="32"><p><a href="https://www.awwwards.com/sites/serve-robotics" target="_blank" rel="noopener">Serve Robotics won the Awwwards site of the day.</a></p></div></div>
       </div>
 
@@ -218,7 +216,7 @@ code{font-family:inherit}
       </div>
 
       <div>
-        <p><b class="label">Rows:</b> Trajectory. Title, organization, and dates on one line from 1024px. From 640px, the organization goes under the title. On phones, all three stack. On one line, keep at least 32px before the dates. Write a long name in full once, then use its short form. Dates are MM/YYYY, with &ldquo;to&rdquo; between two dates.</p>
+        <p><b class="label">Rows:</b> Trajectory. Title, organization, and dates on one line from 1024px. From 640px, the organization goes under the title. On phones, all three stack. On one line, keep at least 32px before the dates. Use the short form of a long name. Dates are MM/YYYY, with &ldquo;to&rdquo; between two dates.</p>
         <ul class="rows demo">
           <li><b>AI-Native Operations &amp; Platform Builder</b><span><a href="design-system">chantellcollins.com</a></span><span>07/2026 to present</span></li>
           <li><b>Senior Project Manager</b><span>wild</span><span>08/2024 to 01/2025</span></li>
@@ -226,7 +224,7 @@ code{font-family:inherit}
       </div>
 
       <div>
-        <p><b class="label">Build:</b> a 16:10 picture, then one text and the tools. The picture shows the build name at H2 size and uses only these fonts, colors, and outlines. It has no second title below it. The section heading is only for screen readers, as for the stats.</p>
+        <p><b class="label">Build:</b> a 16:10 picture, then one text and the tools. The picture shows the build name at H2 size and uses only these fonts, colors, corners, and spacing. Dashboard and harness pictures can have cards inside, with the same 1px outline, in terracotta for the important ones. The Balanced Architect picture has none. It has no second title below it. The section heading is only for screen readers, as for the stats.</p>
         <div class="demo demo-build"><div class="tint"><div class="build"><img src="assets/build-ai-harness.png" alt="AI harness, with six parts: Context, Memory, Tools, Verification, Monitoring, and Permissions" width="1200" height="750" loading="lazy"><p>10 scheduled routines and 4 CI pipelines, with human approval before anything ships.</p><p><b class="label">Tools:</b> Claude models</p></div></div></div>
       </div>
 
@@ -249,7 +247,7 @@ code{font-family:inherit}
     <ul class="rules">
       <li><p><b class="label">Color:</b> Use only the six tokens, plus white (#fff) on solid gold or terracotta buttons. Gold means you can act on it, so an open topic is ink. Color is never the only cue: links are underlined, and an open topic loses its underline or turns its arrow. No dark mode, no opacity variants of ink. The header is bg at 85%.</p></li>
       <li><p><b class="label">Text:</b> Sentence case, except job titles, role names, and proper nouns. Bold only for Merriweather headings, short labels that end with a colon, and the footer copyright line. Italic only for quotations. Commas separate; a colon only introduces. No pipes or middots.</p></li>
-      <li><p><b class="label">Shape:</b> No pills, bullets, dots, or divider lines. Space, columns, and type size come first. Use cards sparingly, only for wins, the timer, and 404. Tint blocks only for the stats, builds, and Praise.</p></li>
+      <li><p><b class="label">Shape:</b> No pills, bullets, dots, or divider lines. Space, columns, and type size come first. Use cards sparingly, only where the Card pattern allows. Tint blocks only for the stats, builds, and Praise.</p></li>
       <li><p><b class="label">Spacing:</b> Only the five steps. One exception: 12px padding on the video window transcript link.</p></li>
       <li><p><b class="label">Interaction:</b> Hover never resizes anything. Keyboard focus always shows a 2px outline, gold on the pages and bg on the video window. Tap areas are at least 44px and never overlap, except links inside sentences.</p></li>
       <li><p><b class="label">One source:</b> Styles are in styles.css, the carousel and topic list in components.js, header behavior, footer, and cookie banner in site.js. Pages never copy them.</p></li>
