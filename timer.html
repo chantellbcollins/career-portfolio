@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://chantellcollins.com/timer">
 <meta name="theme-color" content="#8C6121"><link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="assets/fonts/merriweather-700-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=cfe9046b">
+<link rel="stylesheet" href="styles.css?v=ffe48854">
 <script src="site.js?v=8980a72a" defer></script>
 </head>
 <body class="bg-bg text-ink font-sans antialiased">
@@ -20,32 +20,34 @@
   </div>
 </header>
 
-<main class="max-w-5xl mx-auto px-6 text-center timer-main">
-  <h1 class="font-serif font-bold text-[42px] leading-[50px] text-ink">Chantell's Timer</h1>
+<main class="tool">
+  <div class="in"><h1>Chantell's Timer</h1></div>
 
-  <div class="timer-body">
-  <div class="timer-card">
-    <h2 class="font-serif font-bold text-[26px] leading-[34px] text-ink" id="phase">Focus</h2>
-    <div class="timer-digits" id="digits" role="timer" aria-labelledby="phase">40:00</div>
-    <div class="flex flex-wrap justify-center gap-4 mt-4">
-      <button type="button" class="timer-btn timer-btn-primary" id="toggle">Start</button>
-      <button type="button" class="timer-btn" id="reset">Reset</button>
-      <button type="button" class="timer-btn" id="skip">Skip to break</button>
-      <button type="button" class="timer-btn hidden" id="stopSound">Stop sound</button>
-    </div>
-    <p class="text-base text-ink timer-status" id="status" role="status"></p>
-  </div>
+  <div class="tool-body">
+    <section class="tint">
+      <div class="in">
+        <h2 id="phase">Focus</h2>
+        <div class="digits" id="digits" role="timer" aria-labelledby="phase">40:00</div>
+        <div class="acts">
+          <button type="button" class="btn" id="toggle">Start</button>
+          <button type="button" class="btn btn-3" id="reset">Reset</button>
+          <button type="button" class="btn btn-3" id="skip">Skip to break</button>
+          <button type="button" class="btn btn-3 hidden" id="stopSound">Stop sound</button>
+        </div>
+        <p class="status" id="status" role="status"></p>
+      </div>
+    </section>
 
-  <div class="timer-settings" role="group" aria-label="Settings">
-    <div class="flex flex-wrap justify-center gap-4">
-      <label class="text-base text-ink">Focus minutes
-        <input class="timer-input" type="number" id="focusMin" min="1" max="120" step="1" inputmode="numeric" aria-describedby="settingsError"></label>
-      <label class="text-base text-ink">Break minutes
-        <input class="timer-input" type="number" id="breakMin" min="1" max="60" step="1" inputmode="numeric" aria-describedby="settingsError"></label>
-      <label class="text-base text-ink timer-check"><input type="checkbox" id="sound"> Sound on</label>
+    <div class="in" role="group" aria-label="Settings">
+      <div class="settings">
+        <label>Focus minutes
+          <input class="field" type="number" id="focusMin" min="1" max="120" step="1" inputmode="numeric" aria-describedby="settingsError"></label>
+        <label>Break minutes
+          <input class="field" type="number" id="breakMin" min="1" max="60" step="1" inputmode="numeric" aria-describedby="settingsError"></label>
+        <label class="check"><input type="checkbox" id="sound"> Sound on</label>
+      </div>
+      <p class="settings-error" id="settingsError" role="alert"></p>
     </div>
-    <p class="text-base timer-error" id="settingsError" role="alert"></p>
-  </div>
   </div>
 </main>
 
