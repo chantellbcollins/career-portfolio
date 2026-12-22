@@ -17,7 +17,7 @@
       return Math.floor(b/per());
     }
     function sync(){
-      var v=view(),n=views(),p=per(),a=v*p+1,z=Math.min(items.length,a+p-1);
+      var v=view(),n=views(),p=per(),a=Math.max(1,Math.min(v*p+1,items.length-p+1)),z=Math.min(items.length,a+p-1); // the last view is always full
       var words=(z>a?a+' to '+z:a)+' of '+items.length;
       pos.textContent=(v+1)+'/'+n;
       if(say.textContent!==words)say.textContent=words;
