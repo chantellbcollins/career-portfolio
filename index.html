@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://chantellcollins.com/">
 <meta name="theme-color" content="#8C6121"><link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="assets/fonts/merriweather-700-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=5ef1e8a4">
+<link rel="stylesheet" href="styles.css?v=3370241a">
 <script src="site.js?v=636504c0" defer></script>
 <script src="components.js?v=75822fd0" defer></script>
 </head>
@@ -114,15 +114,15 @@
   </div>
 </div>
 
-<section id="builds" class="strip">
+<section id="builds" class="tint strip">
   <div class="in">
     <h2>AI-native builds</h2>
     <div class="scr builds" data-scr>
       <ul id="buildList" tabindex="0" role="list" aria-label="AI-native builds">
-      <li class="build"><div class="shot"><img src="assets/career-leap-poster.png" alt="Career Leap Dashboard video poster: hiring persona cards for Chief of Staff, Business Operations, and Customer Implementation" width="1000" height="625" loading="lazy" class="shift"></div><h3>Career Leap Dashboard</h3><p>Hiring personas built on hiring data, with human-reviewed monthly retrospectives. <button type="button" class="text-btn" data-video-open data-t="build_video_play_clicked" aria-haspopup="dialog" aria-describedby="careerLeapVideoDesc">Watch the demo.</button></p><p><b class="label">Tools:</b> Claude Cowork, ClickUp</p></li>
-      <li class="build"><div class="shot"><img src="assets/build-wealth-builder.jpg" alt="The Wealth Builder Dashboard: income, savings and net worth overview, with the figures redacted" width="1000" height="625" loading="lazy"></div><h3>Wealth Builder Dashboard</h3><p>2,600+ transactions merged into one deduplicated ledger, checked by a read-only evaluation script.</p><p><b class="label">Tools:</b> Python, pandas</p></li>
-      <li class="build"><div class="shot"><img src="assets/build-design-system.jpg" alt="The chantellcollins.com design system page, with its type rules and passing accessibility, Lighthouse and sync badges" width="1000" height="625" loading="lazy"></div><h3>The Balanced Architect</h3><p>This site, built in Claude Code, with CI gates scoring 100 for accessibility.</p><p><b class="label">Tools:</b> GitHub Actions</p></li>
-      <li class="build"><div class="shot"><img src="assets/build-ai-harness.jpg" alt="The AI harness as six stacked layers: Context (CLAUDE.md, Project instructions, Master CV), Memory (memory files, TASKS.md, the dashboards, the run log), Tools (ClickUp, GitHub, Node and Python scripts), Verification (read-only validators, gates as code, CI checks), Monitoring (run log, weekly watch, Agents tab), and Permissions (deny rules, protected main, a human merges)" width="1000" height="750" loading="lazy"></div><h3>AI harness</h3><p>10 scheduled routines and 4 CI pipelines, with human approval before anything ships.</p><p><b class="label">Tools:</b> Claude models</p></li>
+      <li class="build"><h3 class="sr-only">Career Leap Dashboard</h3><img src="assets/build-career-leap.png" alt="Hiring personas for Chief of Staff, Business Operations, and Customer Implementation" width="1200" height="750" loading="lazy"><p>Hiring personas built on hiring data, with human-reviewed monthly retrospectives. <button type="button" class="text-btn" data-video-open data-t="build_video_play_clicked" aria-haspopup="dialog" aria-describedby="careerLeapVideoDesc">Watch the demo.</button></p><p><b class="label">Tools:</b> Claude Cowork, ClickUp</p></li>
+      <li class="build"><h3 class="sr-only">Wealth Builder Dashboard</h3><img src="assets/build-wealth-builder.png" alt="Income, spending, savings, net worth, and home deposit, with the figures hidden" width="1200" height="750" loading="lazy"><p>2,600+ transactions merged into one deduplicated ledger, checked by a read-only evaluation script.</p><p><b class="label">Tools:</b> Python, pandas</p></li>
+      <li class="build"><h3 class="sr-only">The Balanced Architect</h3><img src="assets/build-balanced-architect.png" alt="A Merriweather type sample, five brand colors, and two buttons" width="1200" height="750" loading="lazy"><p>This site, built in Claude Code, with CI gates scoring 100 for accessibility.</p><p><b class="label">Tools:</b> GitHub Actions</p></li>
+      <li class="build"><h3 class="sr-only">AI harness</h3><img src="assets/build-ai-harness.png" alt="Six parts: Context, Memory, Tools, Verification, Monitoring, and Permissions" width="1200" height="750" loading="lazy"><p>10 scheduled routines and 4 CI pipelines, with human approval before anything ships.</p><p><b class="label">Tools:</b> Claude models</p></li>
       </ul>
       <div class="ctl">
         <button type="button" data-d="-1" aria-label="Previous, AI-native builds" aria-controls="buildList"><span class="tri tri-l"></span></button>
@@ -136,7 +136,7 @@
 
 <section id="capability">
   <div class="in split">
-    <h2>Running business operations</h2>
+    <h2>Running operations and leading teams</h2>
     <div class="topics" data-topics>
       <h3 style="--r:1"><button type="button" id="ops-1" aria-expanded="true" aria-controls="ops-panel-1" data-tab="governance">Portfolio ownership<span class="tri"></span></button></h3>
       <div id="ops-panel-1" role="region" aria-labelledby="ops-1">
@@ -153,6 +153,22 @@
       <h3 style="--r:4"><button type="button" id="ops-4" aria-expanded="false" aria-controls="ops-panel-4" data-tab="remote">Remote leadership<span class="tri"></span></button></h3>
       <div id="ops-panel-4" role="region" aria-labelledby="ops-4" hidden>
         <p>Led a remote team of seven across time zones over nine years on the async-first operating model I built, providing digital marketing, advertising, and platform builds for a 160+ client portfolio, including Google, Skyscanner, and Visit Estonia, managed via ClickUp.</p>
+      </div>
+      <h3 style="--r:5"><button type="button" id="teams-1" aria-expanded="false" aria-controls="teams-panel-1" data-tab="ai">AI product delivery<span class="tri"></span></button></h3>
+      <div id="teams-panel-1" role="region" aria-labelledby="teams-1" hidden>
+        <p>Led the 6-month proof of concept (PoC) and roadmap for a &euro;1M+ agentic AI product with six agents, running sprint planning and daily stand-ups for a team of 10 engineers and designers and resolving design, tech, legal, and regulatory constraints (EU AI Act, MiFID) across its savings and home loan agents.</p>
+      </div>
+      <h3 style="--r:6"><button type="button" id="teams-2" aria-expanded="false" aria-controls="teams-panel-2" data-tab="platforms">Global launches<span class="tri"></span></button></h3>
+      <div id="teams-panel-2" role="region" aria-labelledby="teams-2" hidden>
+        <p>Directed global platform launches for Serve Robotics and IBM watsonx.data (demoed at THINK 2025), plus venture-backed Unstructured (won The FWA Site of the Day) and Suki AI, owning the architecture, quality assurance, and compliance calls (GDPR, CCPA).</p>
+      </div>
+      <h3 style="--r:7"><button type="button" id="teams-3" aria-expanded="false" aria-controls="teams-panel-3" data-tab="people">People development<span class="tri"></span></button></h3>
+      <div id="teams-panel-3" role="region" aria-labelledby="teams-3" hidden>
+        <p>Built a PM development program on AI, delivery, and operational excellence, including weekly one-on-ones to troubleshoot project and product issues, and biweekly workshops on process, AI, and automation.</p>
+      </div>
+      <h3 style="--r:8"><button type="button" id="teams-4" aria-expanded="false" aria-controls="teams-panel-4" data-tab="strategy">Strategy and stakeholders<span class="tri"></span></button></h3>
+      <div id="teams-panel-4" role="region" aria-labelledby="teams-4" hidden>
+        <p>Owned the 2026 annual strategy for project and product management. Took it to the leadership team for feedback and then presented it to the whole 30-person company at the January 2026 kickoff call. Carried the strategy into team KPIs and development program.</p>
       </div>
     </div>
   </div>
@@ -172,30 +188,6 @@
         <button type="button" data-d="-1" aria-label="Previous, praise" aria-controls="quotes"><span class="tri tri-l"></span></button>
         <p aria-live="polite"><span data-pos aria-hidden="true">1/4</span><span class="sr-only" data-say></span></p>
         <button type="button" data-d="1" aria-label="Next, praise" aria-controls="quotes"><span class="tri tri-r"></span></button>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="capability-delivery">
-  <div class="in split">
-    <h2>Leading teams and automations</h2>
-    <div class="topics" data-topics>
-      <h3 style="--r:1"><button type="button" id="teams-1" aria-expanded="true" aria-controls="teams-panel-1" data-tab="ai">AI product delivery<span class="tri"></span></button></h3>
-      <div id="teams-panel-1" role="region" aria-labelledby="teams-1">
-        <p>Led the 6-month proof of concept (PoC) and roadmap for a &euro;1M+ agentic AI product with six agents, running sprint planning and daily stand-ups for a team of 10 engineers and designers and resolving design, tech, legal, and regulatory constraints (EU AI Act, MiFID) across its savings and home loan agents.</p>
-      </div>
-      <h3 style="--r:2"><button type="button" id="teams-2" aria-expanded="false" aria-controls="teams-panel-2" data-tab="platforms">Global launches<span class="tri"></span></button></h3>
-      <div id="teams-panel-2" role="region" aria-labelledby="teams-2" hidden>
-        <p>Directed global platform launches for Serve Robotics and IBM watsonx.data (demoed at THINK 2025), plus venture-backed Unstructured (won The FWA Site of the Day) and Suki AI, owning the architecture, quality assurance, and compliance calls (GDPR, CCPA).</p>
-      </div>
-      <h3 style="--r:3"><button type="button" id="teams-3" aria-expanded="false" aria-controls="teams-panel-3" data-tab="people">People development<span class="tri"></span></button></h3>
-      <div id="teams-panel-3" role="region" aria-labelledby="teams-3" hidden>
-        <p>Built a PM development program on AI, delivery, and operational excellence, including weekly one-on-ones to troubleshoot project and product issues, and biweekly workshops on process, AI, and automation.</p>
-      </div>
-      <h3 style="--r:4"><button type="button" id="teams-4" aria-expanded="false" aria-controls="teams-panel-4" data-tab="strategy">Strategy and stakeholders<span class="tri"></span></button></h3>
-      <div id="teams-panel-4" role="region" aria-labelledby="teams-4" hidden>
-        <p>Owned the 2026 annual strategy for project and product management. Took it to the leadership team for feedback and then presented it to the whole 30-person company at the January 2026 kickoff call. Carried the strategy into team KPIs and development program.</p>
       </div>
     </div>
   </div>
