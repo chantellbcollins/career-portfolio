@@ -51,7 +51,8 @@
     btns.forEach(function(b,i){
       b.addEventListener('click',function(){
         open(b.getAttribute('aria-expanded')==='true'&&!wide.matches?-1:i);
-        if(b.getBoundingClientRect().top<0)b.scrollIntoView({block:'start'});
+        // Keep the tapped topic below the fixed header when a long panel above it closes.
+        if(b.getBoundingClientRect().top<128)b.scrollIntoView({block:'start'});
       });
     });
     wide.addEventListener('change',function(){

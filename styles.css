@@ -98,6 +98,7 @@ main .hero h1 span{display:block;margin-top:8px;font-size:var(--h2);line-height:
 /* Topic list: one panel open at a time. Below 860px the panel opens under its topic (components.js). */
 .topics{display:grid;row-gap:24px}
 .topics h3 button{position:relative;display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;text-align:left;color:var(--gold)}
+.topics h3 button{scroll-margin-top:128px} /* clears the fixed header, 115px high on phones */
 .topics h3 button:hover{color:var(--terracotta)}
 .topics h3 button[aria-expanded=true]{color:var(--ink)}
 .topics .tri{flex:none;clip-path:polygon(0 4px,16px 4px,8px 12px)}
