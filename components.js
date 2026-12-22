@@ -6,7 +6,7 @@
   // Carousel: the list scrolls natively. The arrows move one view and loop, and the counter counts views.
   document.querySelectorAll('[data-scr]').forEach(function(s){
     var ul=s.querySelector('ul'),items=[].slice.call(ul.children),pos=s.querySelector('[data-pos]'),
-        say=s.querySelector('[data-say]'),arrows=[].slice.call(s.querySelectorAll('[data-d]')); // not every button: a build has its own
+        say=s.querySelector('[data-say]'),arrows=[].slice.call(s.querySelectorAll('[data-d]'));
     function off(e){return e.offsetLeft-items[0].offsetLeft}
     function max(){return ul.scrollWidth-ul.clientWidth}
     function per(){return Math.max(1,Math.floor((ul.clientWidth+40)/(off(items[1])||1)))}
