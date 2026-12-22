@@ -10,10 +10,10 @@
 :root{
   --bg:#f8f4f2;--tint:#f0eae6;--ink:#2f241d;--border:#92725c;--gold:#8c6121;--terracotta:#96482c;
   /* Type scale. scripts/sync-design-system.sh copies these numbers into design-system.html. */
-  --name:6.875rem;--name-lh:7.375rem;
-  --name-sm:4.25rem;--name-sm-lh:4.75rem;
   --h1:2.625rem;--h1-lh:3.125rem;
   --h2:1.625rem;--h2-lh:2.125rem;
+  --digits:6.875rem;--digits-lh:7.375rem;
+  --digits-sm:4.25rem;--digits-sm-lh:4.75rem;
 }
 *{min-width:0}
 body{overflow-x:clip}
@@ -36,7 +36,7 @@ main section+.tint{margin-top:96px}
 .prose p+p{margin-top:16px}
 .prose a{overflow-wrap:anywhere}
 .page-top{padding-top:96px}
-.page-top .prose{margin-top:24px;max-width:744px}
+.page-top .prose{margin-top:24px}
 @media (min-width:53.75em){
   .split{display:grid;grid-template-columns:12.5rem minmax(0,1fr);gap:32px;align-items:start}
   main .split>h2{margin-bottom:0}
@@ -64,15 +64,12 @@ main section+.tint{margin-top:96px}
 
 /* Hero: name beside the portrait from 640px, stacked on phones */
 .hero{padding-block:96px}
-.hero-text{container-type:inline-size}
-main .hero h1{font-size:min(var(--name-sm),24cqi);line-height:1.118}
 main .hero h1 span{display:block;margin-top:8px;font-size:var(--h2);line-height:var(--h2-lh)}
 .hero p{margin-top:24px}
 .hero .acts{margin-top:32px}
 .portrait{margin-top:32px;border-radius:8px;overflow:hidden;aspect-ratio:1/1.1}
 .portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 34%}
 @media (min-width:40em){
-  main .hero h1{font-size:min(var(--name),24cqi);line-height:1.073}
   .hero .in{display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:32px;align-items:center}
   .portrait{position:relative;margin:0;aspect-ratio:auto;height:100%;min-height:340px}
   .portrait img{position:absolute;inset:0;object-position:50% 24%}
@@ -98,6 +95,14 @@ main .hero h1 span{display:block;margin-top:8px;font-size:var(--h2);line-height:
 @media (min-width:40em){.fig{width:calc((100% - 32px)/2)}}
 @media (min-width:53.75em){.fig{width:max(calc((100% - 96px)/4),11rem)}}
 
+/* Wins: a centered carousel on the plain background. One win per view on phones, three from 640px. */
+.wins li{width:100%;margin-right:32px}
+.wins li:last-child{margin-right:0}
+.wins img{height:32px;width:auto;margin-inline:auto;filter:grayscale(1)}
+.wins a{display:inline-block;padding-block:16px;text-wrap:balance}
+.wins .ctl{justify-content:center;margin:0 0 -16px}
+@media (min-width:40em){.wins li{width:calc((100% - 64px)/3)}}
+
 /* Topic list: one panel open at a time. Below 860px the panel opens under its topic (components.js). */
 .topics{display:grid;row-gap:24px}
 .topics h3 button{position:relative;display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;text-align:left;color:var(--gold)}
@@ -119,19 +124,18 @@ main .hero h1 span{display:block;margin-top:8px;font-size:var(--h2);line-height:
   .topics h3 button[aria-expanded=false]{text-decoration:underline}
 }
 
-/* Rows: wins, Trajectory and Credentials */
-.rows,.wins{display:grid;gap:24px}
+/* Rows: Trajectory and Credentials */
+.rows{display:grid;gap:24px}
 .rows li{display:grid}
 .rows span:last-child{font-variant-numeric:tabular-nums}
-.wins li{display:grid;grid-template-columns:104px 1fr;gap:16px;align-items:center;min-height:24px}
-.wins img{height:auto;width:auto;max-height:24px;max-width:100px;filter:grayscale(1)}
 @media (min-width:53.75em){
-  .rows li{grid-template-columns:minmax(0,1fr) minmax(0,14.5rem) minmax(0,11rem);gap:16px}
-  .wins li{grid-template-columns:12.5rem 1fr}
+  /* Title and organization on two lines, dates on the right, so every row has the same height. */
+  .rows li{grid-template-columns:minmax(0,1fr) minmax(0,11rem);column-gap:16px}
+  .rows span:last-child{grid-column:2;grid-row:1}
 }
 /* 44px tap areas that do not change the 24px row gap */
-.rows a,.wins a{position:relative;display:inline-block}
-.rows a:before,.wins a:before,.topics h3 button:before{content:"";position:absolute;left:0;right:0;top:50%;height:44px;transform:translateY(-50%)}
+.rows a{position:relative;display:inline-block}
+.rows a:before,.topics h3 button:before{content:"";position:absolute;left:0;right:0;top:50%;height:44px;transform:translateY(-50%)}
 
 /* Logo sections, centered */
 .strip{text-align:center}
@@ -146,16 +150,17 @@ main .hero h1 span{display:block;margin-top:8px;font-size:var(--h2);line-height:
   .logos-badges img:nth-child(2){height:44px}
 }
 
-/* Timer and 404: one tint block that fits one screen with the global footer (240px) */
+/* Timer and 404: centered on the plain background, one screen with the global footer (240px) */
 .tool{text-align:center;padding-top:96px}
 .tool-body{margin-top:24px}
+.short-page .tool>.in{padding-top:32px} /* clears the header, which short pages show from the start */
 main.tool h2{margin-bottom:0}
-main .tool-body .tint{padding-block:24px}
-.digits{font-family:Merriweather,Georgia,serif;font-weight:700;color:var(--ink);font-size:min(var(--name-sm),24vw);line-height:1.118;font-variant-numeric:tabular-nums}
-.tool .acts{flex-direction:row;flex-wrap:wrap;justify-content:center;margin-top:16px}
-.tool .status{margin-top:16px}
+main.tool section{padding-top:0}
+.digits{font-family:Merriweather,Georgia,serif;font-weight:700;color:var(--ink);font-size:min(var(--digits-sm),24vw);line-height:1.118;font-variant-numeric:tabular-nums}
+.tool .acts{flex-direction:row;flex-wrap:wrap;justify-content:center;margin-top:24px}
+.tool .status{margin-top:24px}
 .tool .status:empty{margin:0}
-.settings{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;margin-top:16px}
+.settings{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;margin-top:24px}
 .settings-error{color:var(--terracotta)}
 .field{width:96px;min-height:44px;margin-left:8px;padding:8px 16px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--ink)}
 .check{display:inline-flex;align-items:center;gap:8px;min-height:44px}
@@ -164,13 +169,13 @@ main .tool-body .tint{padding-block:24px}
 @media (min-width:40em){
   .tool{display:flex;flex-direction:column;min-height:calc(100vh - 240px)}
   .tool-body{flex:1 0 auto;display:flex;flex-direction:column;justify-content:center}
-  .digits{font-size:min(var(--name),24vw);line-height:1.073}
+  .digits{font-size:min(var(--digits),24vw);line-height:1.073}
 }
 @media (min-width:40em) and (max-width:899px){.tool{min-height:calc(100vh - 264px)}} /* the footer is one line taller */
 @media (min-width:40em) and (max-height:760px){
+  .short-page .tool>.in{padding-top:0}
   .tool-body{margin-top:16px}
-  main .tool-body .tint{padding-block:16px}
-  .tool .acts,.settings{margin-top:8px}
+  .tool .acts,.settings{margin-top:16px}
 }
 
 @media (prefers-reduced-motion:reduce){html.scroll-smooth{scroll-behavior:auto}.btn{transition:none}}

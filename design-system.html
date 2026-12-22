@@ -8,15 +8,16 @@
 <meta name="theme-color" content="#8C6121"><link rel="icon" type="image/svg+xml" href="favicon.svg">
 <meta name="robots" content="noindex, nofollow">
 <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="assets/fonts/merriweather-700-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=696ede33">
+<link rel="stylesheet" href="styles.css?v=04dbc421">
 <style>
 /* Only the parts that show the system. Every pattern itself comes from styles.css. */
 .stack{display:grid;gap:32px}
-.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.badges{display:flex;flex-wrap:wrap;gap:0 8px;margin:8px 0 -16px} /* 16px of tap area above and below each badge */
 .badges a{display:inline-flex;padding-block:16px}
 .badges>img{margin-block:16px}
 .stack .digits{overflow-wrap:anywhere}
-.sample{margin-top:8px}
+.sample{margin-top:16px}
+.sample .sample,.quote .sample{margin-top:8px}
 .swatches{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:32px}
 .swatches i{display:block;height:96px;margin-bottom:16px;border:1px solid var(--border);border-radius:8px}
 .scale{display:grid;gap:24px}
@@ -24,13 +25,13 @@
 .scale i{display:block;height:24px;background:var(--gold)}
 .demo{margin-top:16px}
 .demo.topics{grid-template-rows:auto 1fr}
-.demo .tint{padding:32px;border-radius:8px}
+.demo .tint{padding:24px;border-radius:8px}
 .demo-arrows{display:flex;gap:16px;color:var(--gold)}
 .rules{display:grid;gap:24px}
 code{font-family:inherit}
 @media (min-width:40em){.scale li{grid-template-columns:8.5rem 96px 1fr;gap:16px;align-items:start}}
 </style>
-<script src="site.js?v=e9cdecf5" defer></script>
+<script src="site.js?v=6758e4b8" defer></script>
 <script src="components.js?v=61bec7e2" defer></script>
 </head>
 <body class="bg-bg text-ink font-sans antialiased">
@@ -61,13 +62,9 @@ code{font-family:inherit}
   <div class="in split">
     <h2>Font types</h2>
     <div class="stack">
-      <p>Four sizes. Merriweather Bold (700) for the first three, Inter Regular (400) for body.</p>
+      <p>Three text sizes, and one for digits. Merriweather Bold (700) for headings and digits, Inter Regular (400) for body.</p>
       <div>
-        <p><b class="label">Name and digits:</b> home page name, timer, 404. <span data-type="name">110px / 118px, 68px / 76px below 640px</span>. Shrinks to fit its column.</p>
-        <div class="digits sample">40:00</div>
-      </div>
-      <div>
-        <p><b class="label">H1:</b> page titles, <span data-type="h1">42px / 50px</span>.</p>
+        <p><b class="label">H1:</b> the title of every page, including the name on the home page, <span data-type="h1">42px / 50px</span>.</p>
         <p class="sample" style="font:700 var(--h1)/var(--h1-lh) Merriweather,Georgia,serif">Page not found</p>
       </div>
       <div>
@@ -77,6 +74,10 @@ code{font-family:inherit}
       <div>
         <p><b class="label">Body:</b> everything else, 16px / 24px.</p>
         <p class="sample">Known as the calm in the (board)room, I build the operational scaffolding that scales organizations without burning profit or people.</p>
+      </div>
+      <div>
+        <p><b class="label">Digits:</b> timer and 404 only, never a heading, <span data-type="digits">110px / 118px, 68px / 76px below 640px</span>.</p>
+        <div class="digits sample">40:00</div>
       </div>
       <p><b class="label">Fallbacks:</b> Merriweather, Georgia, serif, and Inter, system-ui, -apple-system, sans-serif.</p>
     </div>
@@ -107,8 +108,8 @@ code{font-family:inherit}
       <ul class="scale">
         <li><span>Tight, 8px</span><span><i style="width:8px"></i></span><span>Stat title to its text, name to the letters after it, between buttons, between caption lines.</span></li>
         <li><span>Base, 16px</span><span><i style="width:16px"></i></span><span>Button padding, between paragraphs and list items, image to caption, list to carousel arrows.</span></li>
-        <li><span>Medium, 24px</span><span><i style="width:24px"></i></span><span>Page gutters, heading to content, between rows and topics.</span></li>
-        <li><span>Large, 32px</span><span><i style="width:32px"></i></span><span>Between columns, between logos, hero text to buttons.</span></li>
+        <li><span>Medium, 24px</span><span><i style="width:24px"></i></span><span>Page gutters, heading to content, between rows and topics, between timer parts.</span></li>
+        <li><span>Large, 32px</span><span><i style="width:32px"></i></span><span>Between columns, logos, and design system entries, hero text to buttons.</span></li>
         <li><span>Section, 96px</span><span><i style="width:96px"></i></span><span>Between sections, around button pairs, hero, and footer, inside and outside tint blocks. The same on all screens.</span></li>
       </ul>
     </div>
@@ -132,8 +133,8 @@ code{font-family:inherit}
       <p><b class="label">Section:</b> from 860px, the heading is in a 200px left column beside the content. Below that, they stack.</p>
       <p><b class="label">Hero:</b> from 640px, the name is beside the portrait, which is as tall as the text. Below that, they stack.</p>
       <p><b class="label">Home page rhythm:</b> a button pair every three or four sections. Praise and Proud member of break up the longer ones.</p>
-      <p><b class="label">Timer and 404:</b> one centered tint block. Its padding is 16px or 24px, so that it fits one desktop screen with the footer.</p>
-      <p><b class="label">Header and footer:</b> the same on every page. The header appears after 100px of scroll, or on keyboard focus.</p>
+      <p><b class="label">Timer and 404:</b> centered on the plain background, one desktop screen with the footer.</p>
+      <p><b class="label">Header and footer:</b> the same on every page. The header appears after 100px of scroll or on keyboard focus. Pages too short to scroll show it from the start.</p>
     </div>
   </div>
 </section>
@@ -142,8 +143,6 @@ code{font-family:inherit}
   <div class="in split">
     <h2>Components</h2>
     <div class="stack">
-      <p>Live examples.</p>
-
       <div>
         <p><b class="label">Buttons:</b> gold for the main action, terracotta for the second, outline for quiet ones. On hover, the fill inverts. A pair is centered between sections, and full width on phones.</p>
         <div class="demo">
@@ -152,7 +151,10 @@ code{font-family:inherit}
           <a class="btn btn-2" data-t="cta_linkedin_clicked" href="https://www.linkedin.com/in/chantellcollinsmba/" target="_blank" rel="noopener" aria-label="Connect on LinkedIn">Connect on <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05a3.74 3.74 0 013.37-1.85c3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.07 2.07 0 110-4.13 2.07 2.07 0 010 4.13zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"/></svg></a>
         </div>
         </div>
-        <div class="demo acts"><button type="button" class="btn btn-3">Reset</button></div>
+        <div class="demo acts">
+          <a href="/" class="btn">Go to home page</a>
+          <a href="timer" class="btn btn-3">Open the timer</a>
+        </div>
       </div>
 
       <div>
@@ -161,13 +163,13 @@ code{font-family:inherit}
       </div>
 
       <div>
-        <p><b class="label">Carousel:</b> stats and Praise, always on a tint block. Touch, arrow keys, or the arrows move it one view at a time. The counter counts views, and screen readers hear which items are in view. Stats show four, two, or one per view.</p>
+        <p><b class="label">Carousel:</b> stats and Praise on a tint block, wins centered on the plain background. Touch, arrow keys, or the arrows move it one view at a time. The counter counts views, and screen readers hear which items are in view. Stats show four, two, or one per view, wins three or one, Praise one.</p>
         <div class="demo">
           <div class="tint">
             <div class="scr" data-scr>
               <ul id="demoQuotes" tabindex="0" role="list" aria-label="carousel example">
                 <li class="quote"><h3 style="font:700 var(--h2)/var(--h2-lh) Merriweather,Georgia,serif">&euro;5M+ portfolio</h3><p class="sample">Governed a &euro;5M+ fixed-price and T&amp;M portfolio in H1 2026.</p></li>
-                <li class="quote"><h3 style="font:700 var(--h2)/var(--h2-lh) Merriweather,Georgia,serif">69 new agreements</h3><p class="sample">Standardized pricing and challenged technical estimates through the company-wide Estimation Guide.</p></li>
+                <li class="quote"><h3 style="font:700 var(--h2)/var(--h2-lh) Merriweather,Georgia,serif">&euro;1M+ agentic AI product</h3><p class="sample">Led the 6-month proof of concept (PoC) and roadmap for a &euro;1M+ agentic AI product.</p></li>
               </ul>
               <div class="ctl">
                 <button type="button" data-d="-1" aria-label="Previous, carousel example" aria-controls="demoQuotes"><span class="tri tri-l"></span></button>
@@ -192,7 +194,7 @@ code{font-family:inherit}
       </div>
 
       <div>
-        <p><b class="label">Rows:</b> Trajectory, Credentials, and wins. Columns from 860px, stacked below. Dates are MM/YYYY, with &ldquo;to&rdquo; between two dates.</p>
+        <p><b class="label">Rows:</b> Trajectory and Credentials. Title and organization on two lines, dates on the right from 860px, stacked below. Dates are MM/YYYY, with &ldquo;to&rdquo; between two dates.</p>
         <ul class="rows demo">
           <li><b>AI-Native Operations &amp; Platform Builder</b><span><a href="design-system">chantellcollins.com</a></span><span>07/2026 to present</span></li>
           <li><b>Practical AI for Agile Workflows</b><span>Project Management Institute</span><span>08/2026</span></li>
@@ -200,7 +202,7 @@ code{font-family:inherit}
       </div>
 
       <div>
-        <p><b class="label">Logos:</b> grayscale. Centered under a centered heading, or up to 24px tall beside a win.</p>
+        <p><b class="label">Logos:</b> grayscale. Centered under a centered heading, or 32px tall above a win.</p>
         <div class="logos demo">
           <img src="assets/logos/mailerlite.svg" alt="MailerLite">
           <img src="assets/logos/skyscanner.svg" alt="Skyscanner">
@@ -221,33 +223,14 @@ code{font-family:inherit}
     <ul class="rules">
       <li><p><b class="label">Color:</b> Use only the six tokens, plus white (#fff) on solid gold or terracotta buttons. Gold means you can act on it, so an open topic is ink. Color is never the only cue: links are underlined, and an open topic loses its underline or turns its arrow. No dark mode, no opacity variants of ink. On the dark video lightbox, controls use bg.</p></li>
       <li><p><b class="label">Text:</b> Sentence case, except job titles, role names, and proper nouns. Bold only for Merriweather headings, short labels that end with a colon, and the footer copyright line. Italic only for quotations. Commas separate; a colon only introduces. No pipes or middots.</p></li>
-      <li><p><b class="label">Shape:</b> No pills, cards, bullets, dots, or divider lines. Use space, columns, and type size. At most two tint blocks on a page.</p></li>
+      <li><p><b class="label">Shape:</b> No pills, cards, bullets, dots, or divider lines. Use space, columns, and type size. Tint blocks only for the stats and Praise.</p></li>
       <li><p><b class="label">Spacing:</b> Only the five steps. One exception: 12px padding on the lightbox transcript link.</p></li>
       <li><p><b class="label">Interaction:</b> Hover never resizes anything. Keyboard focus always shows a 2px gold outline. Tap areas are at least 44px and never overlap, except links inside sentences.</p></li>
-      <li><p><b class="label">One source:</b> Styles are in styles.css, the carousel and topic list in components.js, the footer and cookie banner in site.js. Pages never copy them.</p></li>
+      <li><p><b class="label">One source:</b> Styles are in styles.css, the carousel and topic list in components.js, header behavior, footer, and cookie banner in site.js. Pages never copy them.</p></li>
     </ul>
   </div>
 </section>
 </main>
-
-<script>
-// Nav stays off-screen until the page has scrolled 100px, then slides in and stays
-// fixed, same behavior as index.html.
-(function(){
-  var headerEl=document.getElementById('siteHeader');
-  if(!headerEl)return;
-  var navShown=false;
-  function updateNav(){
-    var show=window.scrollY>100;
-    if(show===navShown)return;
-    navShown=show;
-    headerEl.classList.toggle('-translate-y-full',!show);
-    headerEl.classList.toggle('translate-y-0',show);
-  }
-  updateNav();
-  addEventListener('scroll',updateNav,{passive:true});
-})();
-</script>
 
 </body>
 </html>

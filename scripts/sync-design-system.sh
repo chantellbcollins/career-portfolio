@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Copies the type scale numbers from styles.css (the --name, --h1 and --h2
-# variables) into the captions on design-system.html, and refreshes the ?v= hash
+# Copies the type scale numbers from styles.css (the --h1, --h2 and
+# --digits variables) into the captions on design-system.html, and refreshes the ?v= hash
 # of each shared file on every page. Deliberately narrow scope: the prose on
 # design-system.html needs human judgment, not mechanical extraction.
 #
@@ -30,7 +30,7 @@ px() {
   [ -n "${v:-}" ] || fail "could not find --$1 in $CSS"
   awk "BEGIN{printf \"%g\", $v*16}"
 }
-NAME="$(px name)px / $(px name-lh)px, $(px name-sm)px / $(px name-sm-lh)px below 640px"
+DIGITS="$(px digits)px / $(px digits-lh)px, $(px digits-sm)px / $(px digits-sm-lh)px below 640px"
 H1="$(px h1)px / $(px h1-lh)px"
 H2="$(px h2)px / $(px h2-lh)px"
 
@@ -40,7 +40,7 @@ patch() {
   grep -q "data-type=\"$1\"" "$DS" || fail "could not find data-type=\"$1\" in $DS"
   V="$2" perl -pi -e "s/(<span data-type=\"$1\">)[^<]*/\${1}\$ENV{V}/" "$DS"
 }
-patch name "$NAME"
+patch digits "$DIGITS"
 patch h1 "$H1"
 patch h2 "$H2"
 
