@@ -18,8 +18,8 @@
     '#consentBanner .sf-row{box-sizing:border-box;max-width:1024px;margin:0 auto;padding:16px 24px;display:flex;flex-direction:column;gap:16px}'+
     '@media (min-width:640px){#consentBanner .sf-row{flex-direction:row;align-items:center;gap:24px}#consentBanner .sf-row p{flex:1}}'+
     '#consentBanner .sf-actions{display:flex;gap:8px;flex-shrink:0}'+
-    '#consentBanner .sf-actions button{font:inherit;padding:16px;border-radius:8px;border:1px solid #92725c;background:transparent;color:#2f241d;cursor:pointer}'+
-    '#consentBanner .sf-actions button:hover{background:rgba(146,114,92,.4)}'+
+    '#consentBanner .sf-actions button{font:inherit;padding:16px;border-radius:8px;border:1px solid #92725c;background:#f8f4f2;color:#2f241d;cursor:pointer}'+
+    '#consentBanner .sf-actions button:hover{color:#96482c}'+
     '#consentBanner .sf-actions #consentAccept{background:#8c6121;border-color:#8c6121;color:#fff}'+
     '#consentBanner .sf-actions #consentAccept:hover{background:#f8f4f2;color:#8c6121}'+
     '#siteFooter a:focus-visible,#siteFooter button:focus-visible,#consentBanner a:focus-visible,#consentBanner button:focus-visible{outline:2px solid #8c6121;outline-offset:2px}';

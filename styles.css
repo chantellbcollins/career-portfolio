@@ -46,6 +46,9 @@ main section+.tint,main .cta+.tint{margin-top:96px}
 /* The header is off screen at page load. Show it when a keyboard user reaches its links. */
 #siteHeader:has(:focus-visible){transform:none}
 
+/* Gold is too dark to see on the video window, so its focus outline is bg. */
+.lightbox :focus-visible{outline:2px solid var(--bg)!important;outline-offset:2px}
+
 /* Buttons */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:16px;border:1px solid var(--gold);border-radius:8px;background:var(--gold);color:#fff;cursor:pointer;transition:background .15s,color .15s}
 .btn:hover{background:var(--bg);color:var(--gold)}
@@ -145,7 +148,7 @@ main .hero h1 span{display:block;margin-top:8px;font-size:var(--h2);line-height:
   .rows span:last-child{grid-column:2;grid-row:1}
 }
 @media (min-width:64em){
-  /* One line: title, organization, dates. The longest row fills the column, so check the width when a row changes. */
+  /* One line: title, organization, dates. Keep at least 32px before the dates, so check the longest row when a row changes. */
   .rows li{grid-template-columns:auto minmax(0,1fr) 10rem;column-gap:0}
   .rows b:after{content:",";margin-right:.28em}
   .rows span:last-child{grid-column:3}
@@ -173,7 +176,7 @@ main .hero+.strip{padding-top:0} /* As seen on stays in the first desktop screen
 .tool-body{margin-top:24px}
 .tool-body .in{width:100%}
 .tool .card{max-width:640px;margin-inline:auto;padding-block:32px}
-main.tool h2{margin-bottom:0}
+main.tool h2{margin-bottom:8px}
 main.tool section{padding-top:0}
 .digits{font-family:Merriweather,Georgia,serif;font-weight:700;color:var(--ink);font-size:var(--h1);line-height:var(--h1-lh);font-variant-numeric:tabular-nums}
 .tool .acts{flex-direction:row;flex-wrap:wrap;justify-content:center;margin-top:24px}
@@ -191,7 +194,7 @@ main.tool section{padding-top:0}
 }
 @media (min-width:40em) and (max-width:899px){.tool{min-height:calc(100vh - 264px)}} /* the footer is one line taller */
 @media (min-width:40em) and (max-height:760px){
-  .tool-body{margin-top:16px}
+  .tool-body{margin-top:8px}
   .tool .card{padding-block:16px}
   .tool .acts,.settings{margin-top:16px}
 }
