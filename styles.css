@@ -162,7 +162,7 @@ main .hero+.strip{padding-top:0} /* As seen on stays in the first desktop screen
 }
 
 /* Timer and 404: a centered card on the plain background, one desktop screen with the global footer */
-.tool{text-align:center;padding-top:96px}
+.tool{text-align:center}
 .tool-body .in{width:100%}
 .tool .card{max-width:640px;margin-inline:auto;padding-block:32px}
 main.tool h2{margin-bottom:8px}
@@ -184,17 +184,14 @@ main.tool section{padding-top:0}
 .check{display:inline-flex;align-items:center;gap:8px;min-height:44px}
 .check input{width:24px;height:24px;accent-color:var(--gold)}
 .field:focus-visible,.check input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-/* The page fills the screen, so the footer is at the bottom. The space above the content is 96px, the same as below it. It shrinks only when a desktop screen is short. */
+/* The page fills the screen, so the footer is at the bottom. The free space is shared equally: above the title, below it, and above the footer. */
 body:has(.tool){display:flex;flex-direction:column;min-height:100vh;min-height:100svh}
-body:has(.tool) #siteFooter{flex:none;width:100%}
-.tool{flex:1 0 auto;display:flex;flex-direction:column}
-.tool-body{flex:1 0 auto;display:flex;flex-direction:column;justify-content:center;margin-top:96px}
-@media (min-width:40em){
-  .tool-body{margin-top:24px}
-  .tool-body:before{content:"";flex:1 0 0;max-height:72px}
-}
+body:has(.tool) #siteFooter{flex:none;width:100%;padding-top:0}
+.tool{flex:1 0 auto;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(32px,1fr) auto minmax(32px,1fr) auto minmax(32px,1fr)}
+.tool>.in{grid-row:2;width:100%}
+.tool-body{grid-row:4}
+@media (max-width:39.99em){body:has(.tool) #siteFooter{padding-bottom:24px}}
 @media (min-width:40em) and (max-height:760px){
-  .tool-body{margin-top:8px}
   .tool .card{padding-block:16px}
   .tool .acts,.settings{margin-top:16px}
 }
