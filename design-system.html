@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#8C6121"><link rel="icon" type="image/svg+xml" href="favicon.svg">
 <meta name="robots" content="noindex, nofollow">
 <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="assets/fonts/merriweather-700-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=5ef1e8a4">
+<link rel="stylesheet" href="styles.css?v=e4c558be">
 <style>
 /* Only the parts that show the system. Every pattern itself comes from styles.css. */
 .stack{display:grid;gap:32px}
@@ -70,7 +70,7 @@ code{font-family:inherit}
         <p class="sample" style="font:700 var(--h1)/var(--h1-lh) Merriweather,Georgia,serif">Chantell Collins</p>
       </div>
       <div>
-        <p><b class="label">H2:</b> section headings, stat and build titles, letters after the name, <span data-type="h2">26px / 34px</span>.</p>
+        <p><b class="label">H2:</b> section headings, stat titles, letters after the name, <span data-type="h2">26px / 34px</span>.</p>
         <p class="sample" style="font:700 var(--h2)/var(--h2-lh) Merriweather,Georgia,serif">Meet Chantell</p>
       </div>
       <div>
@@ -128,7 +128,9 @@ code{font-family:inherit}
   <div class="in split">
     <h2>Layout</h2>
     <div class="prose">
-      <p><b class="label">Section:</b> from 860px, the heading is in a 200px left column beside the content. Below that, they stack.</p>
+      <p><b class="label">Page width:</b> content is at most 976px wide and centered, so the left and right margins are equal. They are never less than 24px. This is the same on every page, with the header and footer.</p>
+      <p><b class="label">Section:</b> from 860px, a 200px heading column, a 32px gap, and the content, 744px at full width. Below that, they stack.</p>
+      <p><b class="label">No heading column:</b> stats and builds use the full width. Logos, wins, and button pairs are centered.</p>
       <p><b class="label">Hero:</b> from 640px, the name and buttons are beside the portrait, which is as tall as they are. Below that, the order is name, portrait, buttons.</p>
       <p><b class="label">Home page rhythm:</b> As seen on is in the first desktop screen. There are three button pairs: in the hero, near the middle, and before Trajectory. Proud member of closes the page.</p>
       <p><b class="label">Timer and 404:</b> a centered card on the plain background, one desktop screen with the footer.</p>
@@ -173,7 +175,7 @@ code{font-family:inherit}
     <h2>Content patterns</h2>
     <div class="stack">
       <div>
-        <p><b class="label">Carousel:</b> stats and Praise on a tint block, wins and builds centered on the plain background. Touch, arrow keys, or the arrows move it one view at a time. The counter counts views, and screen readers hear which items are in view. Stats show four, two, or one per view, wins three, two, or one, builds two or one, Praise one.</p>
+        <p><b class="label">Carousel:</b> stats, builds, and Praise on a tint block, wins on the plain background. Touch, arrow keys, or the arrows move it one view at a time. The counter counts views, and screen readers hear which items are in view. Stats show four, two, or one per view, wins three, two, or one, builds two or one, Praise one.</p>
         <div class="demo">
           <div class="tint">
             <div class="scr" data-scr>
@@ -217,8 +219,8 @@ code{font-family:inherit}
       </div>
 
       <div>
-        <p><b class="label">Build:</b> a 16:10 picture with a 1px outline and 8px corners, then an H2-size title, one text, and the tools.</p>
-        <div class="demo demo-build"><div class="build"><div class="shot"><img src="assets/build-ai-harness.jpg" alt="The AI harness as six stacked layers" width="1000" height="750" loading="lazy"></div><h3>AI harness</h3><p>10 scheduled routines and 4 CI pipelines, with human approval before anything ships.</p><p><b class="label">Tools:</b> Claude models</p></div></div>
+        <p><b class="label">Build:</b> a 16:10 picture, then one text and the tools. The picture shows the build name at H2 size and uses only these fonts, colors, and outlines. It has no second title below it. The section heading is only for screen readers, as for the stats.</p>
+        <div class="demo demo-build"><div class="tint"><div class="build"><img src="assets/build-ai-harness.png" alt="AI harness, with six parts: Context, Memory, Tools, Verification, Monitoring, and Permissions" width="1200" height="750" loading="lazy"><p>10 scheduled routines and 4 CI pipelines, with human approval before anything ships.</p><p><b class="label">Tools:</b> Claude models</p></div></div></div>
       </div>
 
       <div>
@@ -238,7 +240,7 @@ code{font-family:inherit}
     <ul class="rules">
       <li><p><b class="label">Color:</b> Use only the six tokens, plus white (#fff) on solid gold or terracotta buttons. Gold means you can act on it, so an open topic is ink. Color is never the only cue: links are underlined, and an open topic loses its underline or turns its arrow. No dark mode, no opacity variants of ink. On the dark video lightbox, controls use bg.</p></li>
       <li><p><b class="label">Text:</b> Sentence case, except job titles, role names, and proper nouns. Bold only for Merriweather headings, short labels that end with a colon, and the footer copyright line. Italic only for quotations. Commas separate; a colon only introduces. No pipes or middots.</p></li>
-      <li><p><b class="label">Shape:</b> No pills, bullets, dots, or divider lines. Cards only for wins, the timer, and 404. Use space, columns, and type size. Tint blocks only for the stats and Praise.</p></li>
+      <li><p><b class="label">Shape:</b> No pills, bullets, dots, or divider lines. Cards only for wins, the timer, and 404. Use space, columns, and type size. Tint blocks only for the stats, builds, and Praise.</p></li>
       <li><p><b class="label">Spacing:</b> Only the five steps. One exception: 12px padding on the lightbox transcript link.</p></li>
       <li><p><b class="label">Interaction:</b> Hover never resizes anything. Keyboard focus always shows a 2px gold outline. Tap areas are at least 44px and never overlap, except links inside sentences.</p></li>
       <li><p><b class="label">One source:</b> Styles are in styles.css, the carousel and topic list in components.js, header behavior, footer, and cookie banner in site.js. Pages never copy them.</p></li>
