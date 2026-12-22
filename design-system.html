@@ -8,30 +8,29 @@
 <meta name="theme-color" content="#8C6121"><link rel="icon" type="image/svg+xml" href="favicon.svg">
 <meta name="robots" content="noindex, nofollow">
 <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="assets/fonts/merriweather-700-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=1eaf47d7">
+<link rel="stylesheet" href="styles.css?v=67168b3b">
 <style>
 /* Only the parts that show the system. Every pattern itself comes from styles.css. */
 .stack{display:grid;gap:32px}
-.badges{display:flex;flex-wrap:wrap;gap:0 8px;margin:8px 0 -16px} /* 16px of tap area above and below each badge */
-.badges a{display:inline-flex;padding-block:16px}
-.badges>img{margin-block:16px}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.badges a{display:inline-flex}
 .sample{margin-top:16px}
 .sample .sample,.quote .sample{margin-top:8px}
 .swatches{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:32px}
 .swatches i{display:block;height:96px;margin-bottom:16px;border-radius:8px}
 .demo{margin-top:16px}
 .demo.topics{grid-template-rows:auto 1fr}
-.demo .tint{padding:24px}
+.demo .tint{padding:32px 0;box-shadow:0 0 0 100vmax var(--tint);clip-path:inset(0 -100vmax)} /* edge to edge, as on the home page */
 .demo-arrows{display:flex;gap:16px;color:var(--gold)}
-.demo-fields{display:flex;flex-wrap:wrap;gap:16px}
+.demo-fields{justify-content:flex-start}
+.demo-fields .check{justify-self:start}
 .rules{display:grid;gap:24px}
 .demo-card{max-width:309px}
-.demo-build{max-width:476px}
-.demo-build .build{width:100%}
+.demo-build .build{width:100%;max-width:476px}
 code{font-family:inherit}
 </style>
 <script src="site.js?v=9b34c0b3" defer></script>
-<script src="components.js?v=75822fd0" defer></script>
+<script src="components.js?v=2a1273b6" defer></script>
 </head>
 <body class="bg-bg text-ink font-sans antialiased">
 
@@ -89,7 +88,7 @@ code{font-family:inherit}
         <li><i style="background:var(--ink)"></i>ink #2F241D<br>All text. 13.81:1 on bg, 12.67:1 on tint.</li>
         <li><i style="background:var(--gold)"></i>gold #8C6121<br>Links, main button, arrows, closed topics. 4.99:1 on bg, 4.58:1 on tint.</li>
         <li><i style="background:var(--terracotta)"></i>terracotta #96482C<br>Hover on links, second button, error text. 5.89:1 on bg.</li>
-        <li><i style="background:var(--border)"></i>border #92725C<br>1px lines, inactive arrows, placeholder blocks. 4.02:1 on bg.</li>
+        <li><i style="background:var(--border)"></i>border #92725C<br>1px lines, placeholder blocks. 4.02:1 on bg.</li>
       </ul>
     </div>
   </div>
@@ -113,7 +112,7 @@ code{font-family:inherit}
   <div class="in split">
     <h2>Shape and style</h2>
     <div class="prose">
-      <p><b class="label">Corners:</b> 8px on buttons, images, fields, and cards. Tint blocks are full width with square corners.</p>
+      <p><b class="label">Corners:</b> 8px on buttons, images, fields, and cards. Tint blocks run from edge to edge of the screen, so no corner shows.</p>
       <p><b class="label">Lines:</b> 1px, only on buttons, fields, cards, build pictures, the header, and the cookie banner.</p>
     </div>
   </div>
@@ -129,7 +128,7 @@ code{font-family:inherit}
       <p><b class="label">No heading column:</b> stats and builds use the full width, and their headings are only for screen readers. Logos, wins, and button pairs are centered.</p>
       <p><b class="label">Hero:</b> from 640px, the portrait is beside the name and buttons, at the same height. Below that, the order is name, portrait, buttons.</p>
       <p><b class="label">Home page rhythm:</b> As seen on is in the first desktop screen. Button pairs are in the hero, after Meet Chantell, and before Praise. Proud member of closes the page.</p>
-      <p><b class="label">Timer and 404:</b> a centered card that fits one desktop screen with the footer.</p>
+      <p><b class="label">Timer and 404:</b> a centered card with equal space above and below, at least 96px, and the footer at the bottom of the screen. On a short desktop screen, the space above shrinks to keep it on one screen.</p>
       <p><b class="label">Header and footer:</b> the footer is the same on every page. The header is on every page except the timer and 404, and appears after 100px of scroll or on keyboard focus.</p>
     </div>
   </div>
@@ -164,8 +163,8 @@ code{font-family:inherit}
       </div>
 
       <div>
-        <p><b class="label">Field:</b> at least 44px tall, with its label on the left. A checkbox has its label on the right.</p>
-        <div class="demo demo-fields"><label>Focus minutes<input class="field" type="number" value="40"></label><label class="check"><input type="checkbox" checked>Sound on</label></div>
+        <p><b class="label">Field:</b> at least 44px tall, with its label on the left. On phones, two fields are side by side with their labels above. A checkbox has its label on the right.</p>
+        <div class="demo settings demo-fields"><label>Focus minutes<input class="field" type="number" value="40"></label><label>Break minutes<input class="field" type="number" value="15"></label><label class="check"><input type="checkbox" checked>Sound on</label></div>
       </div>
     </div>
   </div>
@@ -176,7 +175,7 @@ code{font-family:inherit}
     <h2>Content patterns</h2>
     <div class="stack">
       <div>
-        <p><b class="label">Carousel:</b> touch, arrow keys, or the arrows move it one view at a time. The counter counts views, and screen readers hear which items are in view. Items per view from 860px, from 640px, and on phones: stats 4/2/1, wins 3/2/1, builds 2/2/1, Praise 1/1/1.</p>
+        <p><b class="label">Carousel:</b> touch, arrow keys, or the arrows move it one view at a time. After the last view, the arrows go back to the first. The counter counts views, and screen readers hear which items are in view. Items per view from 860px, from 640px, and on phones: stats 4/2/1, wins 3/2/1, builds 2/2/1, Praise 1/1/1.</p>
         <div class="demo">
           <div class="tint">
             <div class="scr" data-scr>
@@ -212,7 +211,7 @@ code{font-family:inherit}
       </div>
 
       <div>
-        <p><b class="label">Rows:</b> for Trajectory. From 1024px, title, organization, and dates are on one line, with at least 32px before the dates. From 640px, the organization goes under the title. On phones, all three stack. Use short names, such as QUT, and MM/YYYY dates with &ldquo;to&rdquo; between them.</p>
+        <p><b class="label">Rows:</b> for Trajectory. Title and organization are on one line, separated by a comma, with the dates below. From 1024px, the dates are on the same line, at least 32px to the right. Use short names, such as QUT, and MM/YYYY dates with &ldquo;to&rdquo; between them.</p>
         <ul class="rows demo">
           <li><b>AI-Native Operations &amp; Platform Builder</b><span><a href="design-system">chantellcollins.com</a></span><span>07/2026 to present</span></li>
           <li><b>Senior Project Manager</b><span>wild</span><span>08/2024 to 01/2025</span></li>
@@ -220,11 +219,9 @@ code{font-family:inherit}
       </div>
 
       <div>
-        <p><b class="label">Build:</b> a 16:10 picture, one text, and the tools. The picture shows the build name at H2 size, so there is no second title. It uses only the fonts, colors, corners, and spacing on this page. Cards inside it have a 1px outline, terracotta for the important ones. The Balanced Architect picture has no cards.</p>
+        <p><b class="label">Build:</b> a 16:10 picture, one text, and the tools. The picture shows the build name at H2 size, so there is no second title. It uses only the fonts, colors, corners, and spacing on this page. Cards inside it have a 1px outline, terracotta for the important ones. The Balanced Architect and Focus Timer pictures have no cards.</p>
         <div class="demo demo-build"><div class="tint"><div class="build"><img src="assets/build-ai-harness.png" alt="AI harness, with six parts: Context, Memory, Tools, Verification, Monitoring, and Permissions" width="1200" height="750" loading="lazy"><p>10 scheduled routines and 4 CI pipelines, with human approval before anything ships.</p><p><b class="label">Tools:</b> Claude models</p></div></div></div>
       </div>
-
-      <p><b class="label">Video window:</b> full screen on ink. Text, the Close button, and the focus outline are bg. Close or Esc closes it. It always has captions and a transcript.</p>
 
       <div>
         <p><b class="label">Logos:</b> grayscale. 28px tall under a centered heading, badges up to 56px, and 32px in a win card.</p>
@@ -241,11 +238,11 @@ code{font-family:inherit}
   <div class="in split">
     <h2>System rules</h2>
     <ul class="rules">
-      <li><p><b class="label">Color:</b> Use only the six tokens, plus white (#fff) on gold or terracotta buttons. Gold means you can act on it, so an open topic is ink. Color is never the only cue: links are underlined, and an open topic loses its underline or turns its arrow. No dark mode. No transparent colors, except the header (bg at 85%) and inactive arrows (border at 50%).</p></li>
+      <li><p><b class="label">Color:</b> Use only the six tokens, plus white (#fff) on gold or terracotta buttons. Gold means you can act on it, so an open topic is ink. Color is never the only cue: links are underlined, and an open topic loses its underline or turns its arrow. No dark mode. No transparent colors, except the header (bg at 85%).</p></li>
       <li><p><b class="label">Text:</b> Sentence case, except job titles, role names, and proper nouns. Bold only for Merriweather headings, short labels that end with a colon, and the footer copyright line. Italic only for quotations. Commas separate; a colon only introduces. No pipes or middots.</p></li>
       <li><p><b class="label">Shape:</b> No pills, bullets, dots, or divider lines. Space, columns, and type size come before cards. Tint blocks only for the stats, builds, and Praise.</p></li>
-      <li><p><b class="label">Spacing:</b> Only the five steps. One exception: 12px padding on the video window transcript link.</p></li>
-      <li><p><b class="label">Interaction:</b> Hover never resizes anything. Keyboard focus shows a 2px outline, gold on pages and bg on the video window. Tap areas are at least 44px and never overlap, except links inside sentences. No smooth scrolling when a visitor asks for reduced motion.</p></li>
+      <li><p><b class="label">Spacing:</b> Only the five steps.</p></li>
+      <li><p><b class="label">Interaction:</b> Hover never resizes anything. Keyboard focus shows a 2px gold outline. Tap areas are at least 44px and never overlap, except links inside sentences and the badges on this page. No smooth scrolling when a visitor asks for reduced motion.</p></li>
       <li><p><b class="label">One source:</b> styles.css has the styles, components.js the carousel and topic list, and site.js the header behavior, footer, and cookie banner. Pages never copy them.</p></li>
     </ul>
   </div>
