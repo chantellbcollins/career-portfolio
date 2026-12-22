@@ -19,8 +19,6 @@
 .sample .sample,.quote .sample{margin-top:8px}
 .swatches{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:32px}
 .swatches i{display:block;height:96px;margin-bottom:16px;border-radius:8px}
-.scale{display:grid;gap:24px}
-.scale li{display:grid;gap:8px}
 .demo{margin-top:16px}
 .demo.topics{grid-template-rows:auto 1fr}
 .demo .tint{padding:24px}
@@ -31,7 +29,6 @@
 .demo-build{max-width:476px}
 .demo-build .build{width:100%}
 code{font-family:inherit}
-@media (min-width:40em){.scale li{grid-template-columns:8.5rem 1fr;gap:16px;align-items:start}}
 </style>
 <script src="site.js?v=9b34c0b3" defer></script>
 <script src="components.js?v=75822fd0" defer></script>
@@ -101,15 +98,13 @@ code{font-family:inherit}
 <section id="spacing">
   <div class="in split">
     <h2>Spacing scale</h2>
-    <div class="stack">
+    <div class="prose">
       <p>Choose the step by its job, not the nearest number.</p>
-      <ul class="scale">
-        <li><span>Tight, 8px</span><span>Stat title to its text, name to the letters after it, timer label to digits, between buttons, between caption lines.</span></li>
-        <li><span>Base, 16px</span><span>Button padding, between paragraphs and list items, image to caption, list to carousel arrows.</span></li>
-        <li><span>Medium, 24px</span><span>Page gutters, heading to content, between rows and topics, between timer parts.</span></li>
-        <li><span>Large, 32px</span><span>Between columns, logos, and design system entries, hero text to buttons.</span></li>
-        <li><span>Section, 96px</span><span>Between sections, around button pairs, hero, and footer, inside and outside tint blocks. The same on all screens.</span></li>
-      </ul>
+      <p><b class="label">Tight, 8px:</b> Stat title to its text, name to the letters after it, timer label to digits, between buttons, between caption lines.</p>
+      <p><b class="label">Base, 16px:</b> Button padding, between paragraphs and list items, image to caption, list to carousel arrows.</p>
+      <p><b class="label">Medium, 24px:</b> Page gutters, heading to content, between rows and topics, between timer parts.</p>
+      <p><b class="label">Large, 32px:</b> Between columns, logos, and design system entries, hero text to buttons.</p>
+      <p><b class="label">Section, 96px:</b> Between sections, around button pairs, hero, and footer, inside and outside tint blocks. The same on all screens.</p>
     </div>
   </div>
 </section>
