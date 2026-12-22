@@ -186,13 +186,17 @@ main.tool section{padding-top:0}
 .field:focus-visible,.check input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 /* The page fills the screen, so the footer is at the bottom. The free space is shared equally: above the title, below it, and above the footer. */
 body:has(.tool){display:flex;flex-direction:column;min-height:100vh;min-height:100svh}
-body:has(.tool) #siteFooter{flex:none;width:100%;padding-top:0}
+body:has(.tool) #siteFooter{flex:none;width:100%;padding-block:0 24px}
 .tool{flex:1 0 auto;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(32px,1fr) auto minmax(32px,1fr) auto minmax(32px,1fr)}
 .tool>.in{grid-row:2;width:100%}
 .tool-body{grid-row:4}
-@media (max-width:39.99em){body:has(.tool) #siteFooter{padding-bottom:24px}}
+/* From 640px the 404 card is as tall as the timer card with its settings, so the title and footer do not move between the two pages. */
+@media (min-width:40em){
+  .tool-body>.in:only-child .card{display:flex;flex-direction:column;justify-content:center;min-height:334px}
+}
 @media (min-width:40em) and (max-height:760px){
   .tool .card{padding-block:16px}
+  .tool-body>.in:only-child .card{min-height:286px}
   .tool .acts,.settings{margin-top:16px}
 }
 
