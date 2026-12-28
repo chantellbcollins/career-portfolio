@@ -147,6 +147,10 @@ main .hero h1 span{display:block;margin-top:8px;font-size:var(--h2);line-height:
 .rows a{position:relative;display:inline-block}
 .rows a:before,.topics h3 button:before{content:"";position:absolute;left:0;right:0;top:50%;height:44px;transform:translateY(-50%)}
 
+/* Photos beside a section: left of Meet Chantell, right of Praise, from 860px. Stacked below that. */
+.photo{max-width:392px;margin-inline:auto}.photo img{width:100%;border-radius:8px}#meet .photo{margin-bottom:24px}#praise .photo{margin-top:32px}.portrait picture{display:contents}
+@media (min-width:53.75em){.split.lead{grid-template-columns:300px minmax(0,1fr);grid-template-rows:auto 1fr;row-gap:24px}.lead>.photo{grid-column:1;grid-row:1/3;width:100%}#meet .lead>.photo{margin:0}.lead>h2,.lead>.prose{grid-column:2}.split.trail{grid-template-columns:12.5rem minmax(0,1fr) 240px}#praise .trail>.photo{margin:0;width:100%}}
+@media (min-width:64em){.split.lead{grid-template-columns:392px minmax(0,1fr)}.split.trail{grid-template-columns:12.5rem minmax(0,1fr) 300px}}
 /* Logo sections, centered */
 .strip{text-align:center}
 main .hero+.strip{padding-top:0} /* As seen on stays in the first desktop screen */
