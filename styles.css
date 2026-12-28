@@ -69,13 +69,13 @@ main .hero h1 span{display:block;margin-top:8px;font-size:var(--h2);line-height:
 .hero p{margin-top:24px}
 .hero .acts{margin-top:32px}
 .portrait{margin-top:32px;border-radius:8px;overflow:hidden;aspect-ratio:1/1.1}
-.portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 34%}
+.portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 90%}
 @media (min-width:40em){
   .hero .in{display:grid;grid-template-columns:minmax(0,1fr) 240px;column-gap:32px}
   .hero .in>:first-child{align-self:end}
   .hero .acts{align-self:start;align-content:start}
   .portrait{grid-column:2;grid-row:1/3;position:relative;margin:0;aspect-ratio:auto;height:100%;min-height:340px}
-  .portrait img{position:absolute;inset:0;object-position:50% 24%}
+  .portrait img{position:absolute;inset:0;object-position:50% 75%}
 }
 @media (min-width:53.75em){.hero .in{grid-template-columns:minmax(0,1fr) 300px}}
 @media (min-width:64em){.hero .in{grid-template-columns:minmax(0,1fr) 392px}}
@@ -147,6 +147,10 @@ main .hero h1 span{display:block;margin-top:8px;font-size:var(--h2);line-height:
 .rows a{position:relative;display:inline-block}
 .rows a:before,.topics h3 button:before{content:"";position:absolute;left:0;right:0;top:50%;height:44px;transform:translateY(-50%)}
 
+/* Photos beside a section: left of Meet Chantell, right of Praise, from 860px. Stacked below that. */
+.photo{max-width:392px;margin-inline:auto}.photo img{width:100%;border-radius:8px}.split>.photo{margin-top:32px}.portrait picture{display:contents}
+@media (min-width:53.75em){.split.lead{grid-template-columns:300px minmax(0,1fr);grid-template-rows:auto 1fr;row-gap:24px}.lead>.photo{grid-column:1;grid-row:1/3;width:100%}.split.lead>.photo{margin:0}.lead>h2,.lead>.prose{grid-column:2}.split.trail{grid-template-columns:minmax(0,1fr) 240px;grid-template-rows:auto 1fr;row-gap:24px}.trail>h2,.trail>.scr{grid-column:1}.trail>.photo{grid-column:2;grid-row:1/3}.split.trail>.photo{margin:0;width:100%}}
+@media (min-width:64em){.split.lead{grid-template-columns:392px minmax(0,1fr)}.split.trail{grid-template-columns:minmax(0,1fr) 300px}}
 /* Logo sections, centered */
 .strip{text-align:center}
 main .hero+.strip{padding-top:0} /* As seen on stays in the first desktop screen */
