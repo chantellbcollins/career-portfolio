@@ -30,7 +30,7 @@
 
   document.body.insertAdjacentHTML('beforeend',
     '<footer id="siteFooter"><p><span class="sf-bold">&copy; 2026 Chantell Collins, <a href="design-system">design system</a> included.</span> '+
-    'A few clicks get tracked here once you accept cookies. Timer settings are cleared when you close the tab. '+
+    'A few clicks get tracked here once you accept cookies. <a href="timer">Focus timer</a> settings are cleared when you close the tab. '+
     'See <a href="privacy">privacy policy</a> or <button type="button" id="cookieSettingsBtn">cookie settings</button>.</p></footer>'+
     '<div id="consentBanner" role="region" aria-label="Cookie notice">'+
       '<div class="sf-row" id="consentMain">'+
