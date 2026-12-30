@@ -22,8 +22,11 @@
       pos.textContent=(v+1)+'/'+n;
       if(say.textContent!==words)say.textContent=words;
     }
+    var aim=null,idle; // the view still being scrolled to, so fast clicks count from it
+    function settle(){clearTimeout(idle);idle=setTimeout(function(){aim=null},150)}
     function go(d){
-      var n=views(),e=items[(view()+d+n)%n*per()]; // loops: after the last view comes the first
+      var n=views();aim=((aim===null?view():aim)+d+n)%n; // loops: after the last view comes the first
+      var e=items[aim*per()];settle();
       ul.scrollTo({left:off(e),behavior:calm.matches?'auto':'smooth'});
     }
     arrows.forEach(function(b){b.addEventListener('click',function(){go(+b.dataset.d)})});
@@ -31,7 +34,7 @@
       if(e.target!==ul||(e.key!=='ArrowLeft'&&e.key!=='ArrowRight'))return;
       e.preventDefault();go(e.key==='ArrowRight'?1:-1);
     });
-    ul.addEventListener('scroll',sync,{passive:true});
+    ul.addEventListener('scroll',function(){sync();if(aim!==null)settle()},{passive:true});
     addEventListener('resize',sync);
     sync();
   });
