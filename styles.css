@@ -103,7 +103,7 @@ main .hero h1 span{display:block;margin-top:8px;font-size:var(--h2);line-height:
 .win img{height:32px;width:auto;filter:grayscale(1)}
 .win p{text-wrap:balance}
 .win a:after{content:"";position:absolute;inset:0;border-radius:8px}
-#winsList{display:grid;gap:24px}
+#winsList{display:grid;gap:32px}
 .builds .ctl{justify-content:center;margin:16px 0 -16px}
 @media (min-width:40em){#winsList{grid-template-columns:1fr 1fr}}
 @media (min-width:53.75em){#winsList{grid-template-columns:repeat(3,1fr)}}
