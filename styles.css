@@ -100,7 +100,7 @@ main .hero h1 span{display:block;margin-top:8px;font-size:var(--h2);line-height:
 /* Win cards: a centered carousel of outlined cards. One card per view on phones, two from 640px, three from 860px. The whole card is the link. */
 .card{border:1px solid var(--border);border-radius:8px;padding:24px 16px}
 .win{position:relative;display:grid;gap:16px;align-content:start;justify-items:center}
-.win img{height:32px;width:auto;filter:grayscale(1)}
+.win{border-color:var(--bg)}.win img{height:32px;width:auto;filter:grayscale(1)}
 .win p{text-wrap:balance}
 .win a:after{content:"";position:absolute;inset:0;border-radius:8px}
 #winsList{display:grid;gap:24px}
